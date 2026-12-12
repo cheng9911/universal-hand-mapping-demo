@@ -1,0 +1,18 @@
+# Native dex-retargeting DexPilotOptimizer; MediaPipe order is essential:
+# wrist=0, thumb=4, index=8, middle=12, ring=16, pinky=20.
+# Upstream generates 10 fingertip-pair vectors + 5 wrist-to-tip vectors.
+# Extra tip frames exist only in the temporary optimizer URDF.
+retargeting:
+  type: DEXPILOT
+  wrist_link_name: hand_base_link
+  finger_tip_link_names:
+    - uhm_thumb_tip
+    - uhm_index_tip
+    - uhm_middle_tip
+    - uhm_ring_tip
+    - uhm_pinky_tip
+  scaling_factor: 1.7
+  project_dist: 0.03
+  escape_dist: 0.05
+  # Keep the original UHM joint filter; do not add another low-pass stage.
+  low_pass_alpha: 0.7

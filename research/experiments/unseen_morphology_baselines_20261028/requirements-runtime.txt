@@ -1,0 +1,18 @@
+# Direct/runtime package snapshot; source checkouts and compatibility patch are required; see README.
+numpy==1.26.4
+scipy==1.15.3
+torch==2.2.2+cpu
+nlopt==2.11.0
+pin==4.1.0
+cmeel==0.61.0
+pytorch-lightning==1.7.7
+torchmetrics==0.10.0
+jsonargparse==4.22.1
+pyDeprecate==0.3.2
+lightning-utilities==0.9.0
+tensorboard==2.16.2
+smplx==0.1.28
+PyYAML==6.0.3
+matplotlib==3.10.9
+importlib-resources==6.4.0
+zipp==3.19.2

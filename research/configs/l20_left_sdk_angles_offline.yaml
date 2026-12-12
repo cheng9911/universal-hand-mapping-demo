@@ -1,0 +1,189 @@
+hand_joint: G20
+hand_type: left
+calibration_status: sdk_angle_model_offline_only
+source: /home/franka/linker_hand_python_sdk/linkerhand-python-sdk-main/LinkerHand/utils/mapping.py
+source_constants:
+- l20_l_min
+- l20_l_max
+- l20_l_derict
+urdf_reference: left/sdk_l20/left.urdf
+angle_convention: sdk_l20_left_radians
+four_finger_abduction: previous_user_sign_baked_into_urdf_axes
+note: Offline model only. SDK scalar ranges do not identify physical axes or zero
+  offsets. Original link origins and mimic ratios are hypotheses.
+model_bindings:
+  urdf_sha256: 3d1ff884131ba1f9d11ce66b2ec75c5001684c701284526ee9f3d62c81de16cc
+  sdk_table_sha256: 8fd0cbb5d6ccf6d44bbc801d8dd4006d19dd3a1d085a22c472b4f495076aa893
+channels:
+- index: 0
+  joint: thumb_cmc_pitch
+  radians:
+  - 0
+  - 0.87
+  commands:
+  - 255
+  - 0
+  urdf_scale: 1.0
+  urdf_offset_rad: 0.0
+- index: 1
+  joint: index_mcp_pitch
+  radians:
+  - 0
+  - 1.4
+  commands:
+  - 255
+  - 0
+  urdf_scale: 1.0
+  urdf_offset_rad: 0.0
+- index: 2
+  joint: middle_mcp_pitch
+  radians:
+  - 0
+  - 1.4
+  commands:
+  - 255
+  - 0
+  urdf_scale: 1.0
+  urdf_offset_rad: 0.0
+- index: 3
+  joint: ring_mcp_pitch
+  radians:
+  - 0
+  - 1.4
+  commands:
+  - 255
+  - 0
+  urdf_scale: 1.0
+  urdf_offset_rad: 0.0
+- index: 4
+  joint: pinky_mcp_pitch
+  radians:
+  - 0
+  - 1.4
+  commands:
+  - 255
+  - 0
+  urdf_scale: 1.0
+  urdf_offset_rad: 0.0
+- index: 5
+  joint: thumb_cmc_roll
+  radians:
+  - -0.297
+  - 0.683
+  commands:
+  - 255
+  - 0
+  urdf_scale: 1.0
+  urdf_offset_rad: 0.0
+- index: 6
+  joint: index_mcp_roll
+  radians:
+  - -0.26
+  - 0.26
+  commands:
+  - 255
+  - 0
+  urdf_scale: 1.0
+  urdf_offset_rad: 0.0
+- index: 7
+  joint: middle_mcp_roll
+  radians:
+  - -0.26
+  - 0.26
+  commands:
+  - 255
+  - 0
+  urdf_scale: 1.0
+  urdf_offset_rad: 0.0
+- index: 8
+  joint: ring_mcp_roll
+  radians:
+  - -0.26
+  - 0.26
+  commands:
+  - 255
+  - 0
+  urdf_scale: 1.0
+  urdf_offset_rad: 0.0
+- index: 9
+  joint: pinky_mcp_roll
+  radians:
+  - -0.26
+  - 0.26
+  commands:
+  - 255
+  - 0
+  urdf_scale: 1.0
+  urdf_offset_rad: 0.0
+- index: 10
+  joint: thumb_cmc_yaw
+  radians:
+  - 0.122
+  - 1.78
+  commands:
+  - 255
+  - 0
+  urdf_scale: 1.0
+  urdf_offset_rad: 0.0
+- index: 11
+  joint: null
+  fixed: 255
+- index: 12
+  joint: null
+  fixed: 255
+- index: 13
+  joint: null
+  fixed: 255
+- index: 14
+  joint: null
+  fixed: 255
+- index: 15
+  joint: thumb_mcp
+  radians:
+  - 0
+  - 1.29
+  commands:
+  - 255
+  - 0
+  urdf_scale: 1.0
+  urdf_offset_rad: 0.0
+- index: 16
+  joint: index_pip
+  radians:
+  - 0
+  - 1.08
+  commands:
+  - 255
+  - 0
+  urdf_scale: 1.0
+  urdf_offset_rad: 0.0
+- index: 17
+  joint: middle_pip
+  radians:
+  - 0
+  - 1.08
+  commands:
+  - 255
+  - 0
+  urdf_scale: 1.0
+  urdf_offset_rad: 0.0
+- index: 18
+  joint: ring_pip
+  radians:
+  - 0
+  - 1.08
+  commands:
+  - 255
+  - 0
+  urdf_scale: 1.0
+  urdf_offset_rad: 0.0
+- index: 19
+  joint: pinky_pip
+  radians:
+  - 0
+  - 1.08
+  commands:
+  - 255
+  - 0
+  urdf_scale: 1.0
+  urdf_offset_rad: 0.0

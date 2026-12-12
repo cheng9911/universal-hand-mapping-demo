@@ -1,0 +1,874 @@
+{
+  "urdf": "left/linkerhand_l20_left.urdf",
+  "mano": "mano_v1_2/models/MANO_LEFT.pkl",
+  "side": "left",
+  "root_link": "hand_base_link",
+  "length_unit": "meter (validated against URDF-scale geometry; STL has no embedded unit metadata)",
+  "link_count": 22,
+  "joint_count": 21,
+  "independent_joint_count": 16,
+  "mimic_constraints": [
+    {
+      "joint": "pinky_dip",
+      "driver": "pinky_pip",
+      "multiplier": 0.8917,
+      "offset": 0.0
+    },
+    {
+      "joint": "ring_dip",
+      "driver": "ring_pip",
+      "multiplier": 0.8917,
+      "offset": 0.0
+    },
+    {
+      "joint": "middle_dip",
+      "driver": "middle_pip",
+      "multiplier": 0.8917,
+      "offset": 0.0
+    },
+    {
+      "joint": "index_dip",
+      "driver": "index_pip",
+      "multiplier": 0.8917,
+      "offset": 0.0
+    },
+    {
+      "joint": "thumb_ip",
+      "driver": "thumb_mcp",
+      "multiplier": 1.1619,
+      "offset": 0.0
+    }
+  ],
+  "roots": [
+    "hand_base_link"
+  ],
+  "joints": {
+    "pinky_mcp_roll": {
+      "parent": "hand_base_link",
+      "child": "pinky_metacarpals",
+      "type": "revolute",
+      "origin_xyz": [
+        -0.0286705351154727,
+        0.0381019360798378,
+        0.150312712339165
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_local": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "position_world_at_zero": [
+        -0.0286705351154727,
+        0.0381019360798378,
+        0.150312712339165
+      ],
+      "axis_world_at_zero": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limit": {
+        "lower": -0.17,
+        "upper": 0.17,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "pinky_mcp_pitch": {
+      "parent": "pinky_metacarpals",
+      "child": "pinky_proximal",
+      "type": "revolute",
+      "origin_xyz": [
+        0.0167698082541766,
+        -1.26288306181443e-05,
+        0.0
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_local": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "position_world_at_zero": [
+        -0.0119007268612961,
+        0.038089307249219655,
+        0.150312712339165
+      ],
+      "axis_world_at_zero": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limit": {
+        "lower": 0.0,
+        "upper": 1.4,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "pinky_pip": {
+      "parent": "pinky_proximal",
+      "child": "pinky_middle",
+      "type": "revolute",
+      "origin_xyz": [
+        -0.00419455239160021,
+        0.0,
+        0.0448194355727413
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_local": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "position_world_at_zero": [
+        -0.016095279252896312,
+        0.038089307249219655,
+        0.19513214791190628
+      ],
+      "axis_world_at_zero": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limit": {
+        "lower": 0.0,
+        "upper": 1.57,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "pinky_dip": {
+      "parent": "pinky_middle",
+      "child": "pinky_distal",
+      "type": "revolute",
+      "origin_xyz": [
+        0.00275561954550002,
+        0.0,
+        0.0317024252339397
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_local": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "position_world_at_zero": [
+        -0.013339659707396291,
+        0.038089307249219655,
+        0.22683457314584599
+      ],
+      "axis_world_at_zero": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limit": {
+        "lower": 0.0,
+        "upper": 1.4,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "ring_mcp_roll": {
+      "parent": "hand_base_link",
+      "child": "ring_metacarpals",
+      "type": "revolute",
+      "origin_xyz": [
+        -0.0322943001717225,
+        0.0165019360798537,
+        0.1593114381003
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_local": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "position_world_at_zero": [
+        -0.0322943001717225,
+        0.0165019360798537,
+        0.1593114381003
+      ],
+      "axis_world_at_zero": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limit": {
+        "lower": -0.17,
+        "upper": 0.17,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "ring_mcp_pitch": {
+      "parent": "ring_metacarpals",
+      "child": "ring_proximal",
+      "type": "revolute",
+      "origin_xyz": [
+        0.0167698082541766,
+        -1.26288306177003e-05,
+        0.0
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_local": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "position_world_at_zero": [
+        -0.015524491917545902,
+        0.016489307249235998,
+        0.1593114381003
+      ],
+      "axis_world_at_zero": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limit": {
+        "lower": 0.0,
+        "upper": 1.4,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "ring_pip": {
+      "parent": "ring_proximal",
+      "child": "ring_middle",
+      "type": "revolute",
+      "origin_xyz": [
+        -0.00419455239160021,
+        0.0,
+        0.0448194355727413
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_local": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "position_world_at_zero": [
+        -0.019719044309146113,
+        0.016489307249235998,
+        0.20413087367304128
+      ],
+      "axis_world_at_zero": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limit": {
+        "lower": 0.0,
+        "upper": 1.57,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "ring_dip": {
+      "parent": "ring_middle",
+      "child": "ring_distal",
+      "type": "revolute",
+      "origin_xyz": [
+        0.00275561954550363,
+        0.0,
+        0.0317024242175084
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_local": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "position_world_at_zero": [
+        -0.016963424763642484,
+        0.016489307249235998,
+        0.2358332978905497
+      ],
+      "axis_world_at_zero": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limit": {
+        "lower": 0.0,
+        "upper": 1.4,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "middle_mcp_roll": {
+      "parent": "hand_base_link",
+      "child": "middle_metacarpals",
+      "type": "revolute",
+      "origin_xyz": [
+        -0.0345991283789502,
+        -0.00509806392012034,
+        0.163804328353988
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_local": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "position_world_at_zero": [
+        -0.0345991283789502,
+        -0.00509806392012034,
+        0.163804328353988
+      ],
+      "axis_world_at_zero": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limit": {
+        "lower": -0.17,
+        "upper": 0.17,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "middle_mcp_pitch": {
+      "parent": "middle_metacarpals",
+      "child": "middle_proximal",
+      "type": "revolute",
+      "origin_xyz": [
+        0.0167698082541766,
+        -1.26288306171729e-05,
+        0.0
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_local": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "position_world_at_zero": [
+        -0.017829320124773597,
+        -0.005110692750737513,
+        0.163804328353988
+      ],
+      "axis_world_at_zero": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limit": {
+        "lower": 0.0,
+        "upper": 1.4,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "middle_pip": {
+      "parent": "middle_proximal",
+      "child": "middle_middle",
+      "type": "revolute",
+      "origin_xyz": [
+        -0.00419455239160021,
+        0.0,
+        0.0448194355727413
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_local": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "position_world_at_zero": [
+        -0.022023872516373808,
+        -0.005110692750737513,
+        0.2086237639267293
+      ],
+      "axis_world_at_zero": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limit": {
+        "lower": 0.0,
+        "upper": 1.57,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "middle_dip": {
+      "parent": "middle_middle",
+      "child": "middle_distal",
+      "type": "revolute",
+      "origin_xyz": [
+        0.00275561954550102,
+        0.0,
+        0.0317024252339387
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_local": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "position_world_at_zero": [
+        -0.019268252970872788,
+        -0.005110692750737513,
+        0.240326189160668
+      ],
+      "axis_world_at_zero": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limit": {
+        "lower": 0.0,
+        "upper": 1.4,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "index_mcp_roll": {
+      "parent": "hand_base_link",
+      "child": "index_metacarpals",
+      "type": "revolute",
+      "origin_xyz": [
+        -0.029865288607565,
+        -0.0266980639200853,
+        0.159311439204817
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_local": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "position_world_at_zero": [
+        -0.029865288607565,
+        -0.0266980639200853,
+        0.159311439204817
+      ],
+      "axis_world_at_zero": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limit": {
+        "lower": -0.17,
+        "upper": 0.17,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "index_mcp_pitch": {
+      "parent": "index_metacarpals",
+      "child": "index_proximal",
+      "type": "revolute",
+      "origin_xyz": [
+        0.0167698082541766,
+        -1.26288306177003e-05,
+        0.0
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_local": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "position_world_at_zero": [
+        -0.013095480353388398,
+        -0.026710692750703,
+        0.159311439204817
+      ],
+      "axis_world_at_zero": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limit": {
+        "lower": 0.0,
+        "upper": 1.4,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "index_pip": {
+      "parent": "index_proximal",
+      "child": "index_middle",
+      "type": "revolute",
+      "origin_xyz": [
+        -0.00419455239160021,
+        0.0,
+        0.0448194355727413
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_local": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "position_world_at_zero": [
+        -0.01729003274498861,
+        -0.026710692750703,
+        0.20413087477755829
+      ],
+      "axis_world_at_zero": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limit": {
+        "lower": 0.0,
+        "upper": 1.57,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "index_dip": {
+      "parent": "index_middle",
+      "child": "index_distal",
+      "type": "revolute",
+      "origin_xyz": [
+        0.00275561954550102,
+        0.0,
+        0.0317024252339397
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_local": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "position_world_at_zero": [
+        -0.01453441319948759,
+        -0.026710692750703,
+        0.235833300011498
+      ],
+      "axis_world_at_zero": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limit": {
+        "lower": 0.0,
+        "upper": 1.4,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "thumb_cmc_yaw": {
+      "parent": "hand_base_link",
+      "child": "thumb_metacarpals_base2",
+      "type": "revolute",
+      "origin_xyz": [
+        -0.00091528,
+        -0.0050818,
+        0.057392
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_local": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "position_world_at_zero": [
+        -0.00091528,
+        -0.0050818,
+        0.057392
+      ],
+      "axis_world_at_zero": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "limit": {
+        "lower": 0.0,
+        "upper": 1.4,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "thumb_cmc_roll": {
+      "parent": "thumb_metacarpals_base2",
+      "child": "thumb_metacarpals_base1",
+      "type": "revolute",
+      "origin_xyz": [
+        0.024508,
+        -0.002864,
+        0.0035063
+      ],
+      "origin_rpy": [
+        2.0706,
+        0.0,
+        0.0
+      ],
+      "axis_local": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "position_world_at_zero": [
+        0.023592719999999998,
+        -0.0079458,
+        0.060898299999999995
+      ],
+      "axis_world_at_zero": [
+        0.0,
+        -0.4792532363941375,
+        0.8776766690562903
+      ],
+      "limit": {
+        "lower": 0.0,
+        "upper": 1.22,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "thumb_cmc_pitch": {
+      "parent": "thumb_metacarpals_base1",
+      "child": "thumb_metacarpals",
+      "type": "revolute",
+      "origin_xyz": [
+        -0.0011523,
+        -0.00048559,
+        0.030795
+      ],
+      "origin_rpy": [
+        0.0,
+        0.49978,
+        1.5708
+      ],
+      "axis_local": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "position_world_at_zero": [
+        0.02244042,
+        -0.034741132444527825,
+        0.04571350557151549
+      ],
+      "axis_world_at_zero": [
+        -0.9999999999932537,
+        1.760395433718308e-06,
+        -3.2238864198657877e-06
+      ],
+      "limit": {
+        "lower": 0.0,
+        "upper": 0.79,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "thumb_mcp": {
+      "parent": "thumb_metacarpals",
+      "child": "thumb_proximal",
+      "type": "revolute",
+      "origin_xyz": [
+        0.0064539,
+        0.0,
+        0.055858
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_local": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "position_world_at_zero": [
+        0.022440300865185437,
+        -0.09059928521326938,
+        0.052166083231624444
+      ],
+      "axis_world_at_zero": [
+        -0.9999999999932537,
+        1.760395433718308e-06,
+        -3.2238864198657877e-06
+      ],
+      "limit": {
+        "lower": 0.0,
+        "upper": 1.05,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    },
+    "thumb_ip": {
+      "parent": "thumb_proximal",
+      "child": "thumb_distal",
+      "type": "revolute",
+      "origin_xyz": [
+        0.0053547,
+        0.0,
+        0.034485
+      ],
+      "origin_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis_local": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "position_world_at_zero": [
+        0.022440222897413046,
+        -0.12508441196644904,
+        0.0575199668595204
+      ],
+      "axis_world_at_zero": [
+        -0.9999999999932537,
+        1.760395433718308e-06,
+        -3.2238864198657877e-06
+      ],
+      "limit": {
+        "lower": 0.0,
+        "upper": 1.22,
+        "effort": 1.0,
+        "velocity": 1.0
+      }
+    }
+  },
+  "mano_summary": {
+    "path": "mano_v1_2/models/MANO_LEFT.pkl",
+    "keys": [
+      "J",
+      "J_regressor",
+      "bs_style",
+      "bs_type",
+      "f",
+      "hands_coeffs",
+      "hands_components",
+      "hands_mean",
+      "kintree_table",
+      "posedirs",
+      "shapedirs",
+      "v_template",
+      "weights"
+    ],
+    "v_template": {
+      "type": "ndarray",
+      "shape": [
+        778,
+        3
+      ]
+    },
+    "posedirs": {
+      "type": "ndarray",
+      "shape": [
+        778,
+        3,
+        135
+      ]
+    },
+    "weights": {
+      "type": "ndarray",
+      "shape": [
+        778,
+        16
+      ]
+    },
+    "hands_components": {
+      "type": "ndarray",
+      "shape": [
+        45,
+        45
+      ]
+    },
+    "f": {
+      "type": "ndarray",
+      "shape": [
+        1538,
+        3
+      ]
+    },
+    "J_regressor": {
+      "type": "csc_matrix",
+      "shape": [
+        16,
+        778
+      ]
+    },
+    "kintree_table": {
+      "type": "ndarray",
+      "shape": [
+        2,
+        16
+      ]
+    },
+    "joint_count": 16,
+    "vertex_count": 778,
+    "face_count": 1538
+  }
+}

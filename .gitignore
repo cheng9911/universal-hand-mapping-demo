@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+research/data/public/
+research/mano_v1_2/
+research/work/*
+!research/work/paper_site_simulation_20261211/

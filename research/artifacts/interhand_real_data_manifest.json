@@ -1,0 +1,11 @@
+{
+  "source_url": "https://github.com/facebookresearch/InterHand2.6M/releases/download/v1.0/InterHand2.6M.annotations.5.fps.zip",
+  "archive": "data/public/interhand/InterHand2.6M.annotations.5.fps.zip",
+  "archive_bytes": 206010915,
+  "sha256": "b7dae49caf2700597593f8949e286e73af83d3836b10187beac1a313bee2031d",
+  "annotation_variant": "data/public/interhand/annotations/annotations/machine_annot/InterHand2.6M_train_MANO.json",
+  "joint_3d": "data/public/interhand/annotations/annotations/machine_annot/InterHand2.6M_train_joint_3d.json",
+  "samples": 8247,
+  "filtered_quality": 42,
+  "images_downloaded": false
+}

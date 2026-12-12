@@ -1,0 +1,8 @@
+# Core NumPy experiments: keep the historical numerical-library versions.
+numpy==1.21.5
+scipy==1.8.0
+matplotlib==3.5.1
+Pillow==9.0.1
+# PyYAML 5.4.1 has no CPython 3.10 wheel; use the compatible safe_load API.
+PyYAML==6.0.3
+trimesh==4.4.9

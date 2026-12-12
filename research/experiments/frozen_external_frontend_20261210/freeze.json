@@ -1,0 +1,373 @@
+{
+  "hashes": {
+    "/home/rocos/sia/universal-hand-mapping-shared-motion-restart/experiments/frozen_external_frontend_20261210/protocol.txt": "cd32df9d2a72201ffe4fd4caa55b5b7d307df60b724e241f28109536990e4b5a",
+    "/home/rocos/sia/universal-hand-mapping-shared-motion-restart/experiments/frozen_external_frontend_20261210/study.py": "00c39da15711ff077778abd93822f20b19978c27a49ff528ed809b78c7594c25",
+    "/home/rocos/sia/universal-hand-mapping-shared-motion-restart/experiments/zero_shot_frontend_20261210/inference.py": "a72da13465803415bad4b109cf4394d0235bd229dbe1431fc3a18f9857f3f8b7",
+    "/home/rocos/sia/universal-hand-mapping-shared-motion-restart/experiments/zero_shot_frontend_20261210/experiment.py": "be5d56b5890818a91b8310eaebadddc664b4aadd89a9153f8fd73323504d4ca0",
+    "/home/rocos/sia/universal-hand-mapping-shared-motion-restart/experiments/zero_shot_frontend_20261210/motion_clean.npz": "c3a9e57d8f1d4e6c50dc7a6851d62a3a3c1c9efbd4a0b72429044888e57af936",
+    "/home/rocos/sia/universal-hand-mapping-shared-motion-restart/experiments/zero_shot_frontend_20261210/motion_aug.npz": "08af71ec5314a3a42638d89c5fce61de71d278557d82810c0b5355b203848905",
+    "/home/rocos/sia/universal-hand-mapping-shared-motion-restart/experiments/frozen_external_frontend_20261210/motion_observed.npz": "a021af44a5a946c7a55948e60d7c09c0bb6fcda9179fa5a1478870baf0dd05da",
+    "/home/rocos/sia/universal-hand-mapping-shared-motion-restart/experiments/frozen_external_frontend_20261210/fit_indices.npz": "e873d7224f784b8b37b3775f861e761efdc97dba1ef527d7d63ed9aefddbdc01",
+    "/home/rocos/sia/universal-hand-mapping/work/multi_robot_condition_pilot_20261030/all/geometry_best.npz": "0fe8235ccfd35c3727e1bb7c72b43d7583d2dc98e491b15da391fef631a15e60"
+  },
+  "targets": {
+    "xhand": {
+      "sha256": "95c88074501fd4aef737c53f7752a3a123714c61e01279fc0d9dd5eac1891f89",
+      "sites": [
+        "left_hand_link",
+        "left_hand_index_rota_link1",
+        "left_hand_index_rota_link2",
+        {
+          "edge": [
+            "left_hand_index_rota_link2",
+            "left_hand_index_rota_tip"
+          ],
+          "fraction": 0.46815476962716834
+        },
+        "left_hand_mid_link1",
+        "left_hand_mid_link2",
+        {
+          "edge": [
+            "left_hand_mid_link2",
+            "left_hand_mid_tip"
+          ],
+          "fraction": 0.46782730880293194
+        },
+        "left_hand_pinky_link1",
+        "left_hand_pinky_link2",
+        {
+          "edge": [
+            "left_hand_pinky_link2",
+            "left_hand_pinky_tip"
+          ],
+          "fraction": 0.4817537698702611
+        },
+        "left_hand_ring_link1",
+        "left_hand_ring_link2",
+        {
+          "edge": [
+            "left_hand_ring_link2",
+            "left_hand_ring_tip"
+          ],
+          "fraction": 0.4910313857725118
+        },
+        "left_hand_thumb_rota_link1",
+        "left_hand_thumb_rota_link2",
+        {
+          "edge": [
+            "left_hand_thumb_rota_link2",
+            "left_hand_thumb_rota_tip"
+          ],
+          "fraction": 0.43238571593516606
+        }
+      ],
+      "neutral_clipped_rad": {},
+      "rest_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.11003334109620716,
+          -0.003888571667547712,
+          0.014877259747415444
+        ],
+        [
+          0.1654918505131282,
+          -0.003630519315962254,
+          0.008718758124689422
+        ],
+        [
+          0.18514954614669527,
+          -0.0035390506732178584,
+          0.006535829810690422
+        ],
+        [
+          0.108062913465908,
+          -0.005663321968181125,
+          -0.007471513738486543
+        ],
+        [
+          0.16352142288282903,
+          -0.005405269616595667,
+          -0.01363001536121256
+        ],
+        [
+          0.1831653685225214,
+          -0.00531386495354151,
+          -0.015811416779510968
+        ],
+        [
+          0.09771320145439821,
+          -0.008850291928762188,
+          -0.046442357760000434
+        ],
+        [
+          0.15317171087131928,
+          -0.008592239577176732,
+          -0.05260085938272645
+        ],
+        [
+          0.17340042494802305,
+          -0.008498113945385938,
+          -0.05484719758721181
+        ],
+        [
+          0.10288805746015312,
+          -0.007256806948471658,
+          -0.02695693574924349
+        ],
+        [
+          0.15834656687707419,
+          -0.0069987545968862,
+          -0.03311543737196951
+        ],
+        [
+          0.1789648456051363,
+          -0.006902816293326287,
+          -0.035405035565999686
+        ],
+        [
+          0.034417649580955056,
+          -0.013569509019884764,
+          0.04914732807154272
+        ],
+        [
+          0.040506793086996076,
+          -0.01144853663161417,
+          0.10407012668460534
+        ],
+        [
+          0.042886751978471596,
+          -0.010619548599220001,
+          0.12553685723122437
+        ]
+      ]
+    },
+    "wuji": {
+      "sha256": "8dc5fd7dc0f3fb5420b36c63f69a63e45477ae68feb3ec6aace24aec3091a2de",
+      "sites": [
+        "left_palm_link",
+        "left_finger2_link2",
+        "left_finger2_link3",
+        "left_finger2_link4",
+        "left_finger3_link2",
+        "left_finger3_link3",
+        "left_finger3_link4",
+        "left_finger5_link2",
+        "left_finger5_link3",
+        "left_finger5_link4",
+        "left_finger4_link2",
+        "left_finger4_link3",
+        "left_finger4_link4",
+        "left_finger1_link2",
+        "left_finger1_link3",
+        "left_finger1_link4"
+      ],
+      "neutral_clipped_rad": {
+        "left_finger1_joint1": 0.0475
+      },
+      "rest_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.09886097162579444,
+          -0.00553584104621663,
+          0.017377758667569392
+        ],
+        [
+          0.14268146250002967,
+          -0.0034860866142006766,
+          0.018170511936623005
+        ],
+        [
+          0.17212602472760807,
+          -0.0052945074437225695,
+          0.01836382342002488
+        ],
+        [
+          0.09429614481636697,
+          -0.0015383068557641554,
+          -0.0043992545589349626
+        ],
+        [
+          0.13764617040943455,
+          0.00215323727846757,
+          -0.010074917905320741
+        ],
+        [
+          0.1669308568815281,
+          0.001449870710348123,
+          -0.013568113247988026
+        ],
+        [
+          0.07302208104446103,
+          -0.00983487810311578,
+          -0.043645661773092675
+        ],
+        [
+          0.11419267451819726,
+          -0.0077151843327827796,
+          -0.05866413414136172
+        ],
+        [
+          0.14212766954638836,
+          -0.009391874707097266,
+          -0.06799766306474435
+        ],
+        [
+          0.08622659636498854,
+          -0.004687418528045096,
+          -0.024877735121795568
+        ],
+        [
+          0.12884924106672666,
+          -0.0015355125263506082,
+          -0.03479947985858354
+        ],
+        [
+          0.15766767041697954,
+          -0.0025850186761250827,
+          -0.04101934051828226
+        ],
+        [
+          0.03856234225646864,
+          -0.013937859500512254,
+          0.030656912573744817
+        ],
+        [
+          0.053252530401234996,
+          -0.016369648406258888,
+          0.061978958124177086
+        ],
+        [
+          0.06692752663866179,
+          -0.017249339964700162,
+          0.08810386234731958
+        ]
+      ]
+    },
+    "shadow": {
+      "sha256": "24988ac25c1d9136e0c18bed0d3d9d5d2745d7aa83df2b4a9ec0abf36be36d48",
+      "sites": [
+        "palm",
+        "ffproximal",
+        "ffmiddle",
+        "ffdistal",
+        "mfproximal",
+        "mfmiddle",
+        "mfdistal",
+        "lfproximal",
+        "lfmiddle",
+        "lfdistal",
+        "rfproximal",
+        "rfmiddle",
+        "rfdistal",
+        "thproximal",
+        "thmiddle",
+        "thdistal"
+      ],
+      "neutral_clipped_rad": {},
+      "rest_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.09895140832332995,
+          -0.0030551578264705693,
+          0.017699853148684063
+        ],
+        [
+          0.143321423146145,
+          -0.005774280416263178,
+          0.010706416442396248
+        ],
+        [
+          0.16797143138104226,
+          -0.0072849040772590724,
+          0.006821173827791904
+        ],
+        [
+          0.09937449162043323,
+          -0.005086999002439131,
+          -0.0045643023924396755
+        ],
+        [
+          0.14374450644324824,
+          -0.00780612159223174,
+          -0.011557739098727489
+        ],
+        [
+          0.1683945146781455,
+          -0.009316745253227633,
+          -0.015442981713331838
+        ],
+        [
+          0.08010624886251838,
+          -0.007918012504051053,
+          -0.04592225750275406
+        ],
+        [
+          0.1244762636853334,
+          -0.010637135093843661,
+          -0.05291569420904188
+        ],
+        [
+          0.14912627192023065,
+          -0.012147758754839555,
+          -0.05680093682364623
+        ],
+        [
+          0.09190957228236937,
+          -0.0066354406068890055,
+          -0.025585180296890025
+        ],
+        [
+          0.1362795871051844,
+          -0.009354563196681615,
+          -0.03257861700317784
+        ],
+        [
+          0.16092959534008167,
+          -0.01086518685767751,
+          -0.03646385961778219
+        ],
+        [
+          0.03363390670942418,
+          -0.007521559542600365,
+          0.029711998611821267
+        ],
+        [
+          0.06442812290667779,
+          -0.006958763047137663,
+          0.05196957055715031
+        ],
+        [
+          0.09036009444120716,
+          -0.006484829156221701,
+          0.0707127890374274
+        ]
+      ]
+    }
+  },
+  "adapter": {
+    "selected": "10",
+    "validation_rmse": {
+      "unchanged": 2.6591047139600446,
+      "0.1": 1.935300142891129,
+      "1": 1.9047759400948088,
+      "10": 1.8995275657106099,
+      "100": 1.981412750214516
+    },
+    "n": {
+      "train": 11370,
+      "validation": 1440
+    }
+  }
+}

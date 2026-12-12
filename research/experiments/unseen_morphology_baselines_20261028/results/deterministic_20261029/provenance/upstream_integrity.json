@@ -1,0 +1,39 @@
+{
+  "Semantics2Hands": {
+    "commit": "3b13d3591eb216ca7fd632b7d5a81a1354c8ac77",
+    "remote": "https://github.com/abcyzj/Semantics2Hands.git",
+    "core_files": {
+      "model/tbs/tbs_net.py": {
+        "sha256": "68a51ca06b48314b8968ff5d63c84fbd034a525095a96de2d69c744564c4b3e6",
+        "byte_identical_to_upstream": true
+      },
+      "run/train_mixhand.py": {
+        "sha256": "1aaa197f32e28655ffe71905d59f2f910763a48ac5bfb4c80b5046082894f448",
+        "byte_identical_to_upstream": true
+      },
+      "data/combined_motion.py": {
+        "sha256": "663db4058fd6cef415449e8743dc76ccdaff6939e213e75e91d9aee130ebac29",
+        "byte_identical_to_upstream": true
+      },
+      "data/motion_dataset.py": {
+        "sha256": "4a31643f4261e355f58f4229ce578391ab35009f28bcc2f19ef671de91a4d3c5",
+        "byte_identical_to_upstream": true
+      }
+    }
+  },
+  "dex-retargeting": {
+    "commit": "3f56141bc8bd2760d5e452e382937269554ebb21",
+    "remote": "/tmp/dex-retargeting",
+    "core_files": {
+      "src/dex_retargeting/optimizer.py": {
+        "sha256": "6b816d65c81f2e959ea6b76876bb03c2b768be95064a1b4b9e1563d36262cdf8",
+        "byte_identical_to_upstream": true
+      },
+      "src/dex_retargeting/seq_retarget.py": {
+        "sha256": "72cc74f1a0ff91fafc9421d3d6766a7dd2279b0964e0b376718ec385fbb94482",
+        "byte_identical_to_upstream": true
+      }
+    }
+  },
+  "approved_training_data": "User allowed official Mixamo auxiliary training roles alongside frozen21-subject MANO data; preserve native two-domain training/loss."
+}

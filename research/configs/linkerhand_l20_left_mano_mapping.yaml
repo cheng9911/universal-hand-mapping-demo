@@ -1,0 +1,64 @@
+hand: linkerhand_l20_left
+side: left
+urdf: left/linkerhand_l20_left.urdf
+mano_model: mano_v1_2/models/MANO_LEFT.pkl
+root_link: hand_base_link
+length_unit: meter
+zero_pose: all_joint_positions_zero
+
+# MANO-R keeps these semantic joints independently representable in stage 1.
+# Robot mimic relations are recorded here and applied in stage 2.
+fingers:
+  index:
+    mcp_roll: index_mcp_roll
+    mcp_pitch: index_mcp_pitch
+    pip: index_pip
+    dip: index_dip
+    tip_link: index_distal
+  middle:
+    mcp_roll: middle_mcp_roll
+    mcp_pitch: middle_mcp_pitch
+    pip: middle_pip
+    dip: middle_dip
+    tip_link: middle_distal
+  ring:
+    mcp_roll: ring_mcp_roll
+    mcp_pitch: ring_mcp_pitch
+    pip: ring_pip
+    dip: ring_dip
+    tip_link: ring_distal
+  pinky:
+    mcp_roll: pinky_mcp_roll
+    mcp_pitch: pinky_mcp_pitch
+    pip: pinky_pip
+    dip: pinky_dip
+    tip_link: pinky_distal
+thumb:
+  cmc_yaw: thumb_cmc_yaw
+  cmc_roll: thumb_cmc_roll
+  cmc_pitch: thumb_cmc_pitch
+  mcp: thumb_mcp
+  ip: thumb_ip
+  tip_link: thumb_distal
+
+mimic_constraints:
+  - joint: index_dip
+    driver: index_pip
+    multiplier: 0.8917
+    offset: 0.0
+  - joint: middle_dip
+    driver: middle_pip
+    multiplier: 0.8917
+    offset: 0.0
+  - joint: ring_dip
+    driver: ring_pip
+    multiplier: 0.8917
+    offset: 0.0
+  - joint: pinky_dip
+    driver: pinky_pip
+    multiplier: 0.8917
+    offset: 0.0
+  - joint: thumb_ip
+    driver: thumb_mcp
+    multiplier: 1.1619
+    offset: 0.0

@@ -1,0 +1,12 @@
+# Runtime tested against the cloned dex-retargeting 0.5.0 source, using the
+# NumPy 1.x ABI required by this project's MediaPipe 0.10.21 RGB detector.
+# Do not pip install the upstream project with dependency resolution: its latest
+# metadata requests NumPy 2.x. live_control.dex_mapping loads the checkout.
+--extra-index-url https://download.pytorch.org/whl/cpu
+numpy==1.26.4
+pin==2.7.0
+nlopt==2.7.1
+torch==2.2.2+cpu
+pytransform3d==3.14.3
+anytree==2.13.0
+lxml==6.1.3

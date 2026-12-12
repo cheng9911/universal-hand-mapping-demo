@@ -1,0 +1,16 @@
+name: uhm
+channels:
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - -r requirements-conda.txt
+variables:
+  PYTHONNOUSERSITE: "1"
+  PYTHONPATH: ""
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  PYTHONHASHSEED: "0"
+  MPLBACKEND: Agg

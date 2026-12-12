@@ -1,0 +1,17 @@
+{
+  "source": "https://github.com/abcyzj/Semantics2Hands/blob/3b13d3591eb216ca7fd632b7d5a81a1354c8ac77/README.md",
+  "download_id": "1uZtYpYwFG0Z-tWuvYcwULRGDF14ebqK9",
+  "archive_bytes": 851094240,
+  "archive_sha256": "1cc84f1b3347d97ebc879434d4f8147509b3591d91989ecce12f82ac819e23e7",
+  "used_train_roles": [
+    "Aj",
+    "BigVegas",
+    "Kaya"
+  ],
+  "used_validation_roles": [
+    "SportyGranny"
+  ],
+  "original_MANO_entries": "Excluded completely; not loaded for learning or model selection",
+  "pretrained_weights": "Not downloaded or used",
+  "authorization": "User explicitly approved official Mixamo auxiliary training data and native two-domain training"
+}

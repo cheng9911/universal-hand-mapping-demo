@@ -1,0 +1,83 @@
+diff --git a/utils/Animation.py b/utils/Animation.py
+index 4036ff2..3b8a4a9 100644
+--- a/utils/Animation.py
++++ b/utils/Animation.py
+@@ -1,7 +1,6 @@
+ import operator
+ 
+ import numpy as np
+-import numpy.core.umath_tests as ut
+ 
+ try:
+     from . import AnimationStructure
+@@ -351,7 +350,7 @@ def transforms_multiply(t0s, t1s):
+         together
+     """
+     
+-    return ut.matrix_multiply(t0s, t1s)
++    return np.matmul(t0s, t1s)
+     
+ def transforms_inv(ts):
+     fts = ts.reshape(-1, 4, 4)
+diff --git a/utils/armatures.py b/utils/armatures.py
+index bd7e9ee..ff9470f 100644
+--- a/utils/armatures.py
++++ b/utils/armatures.py
+@@ -2,7 +2,6 @@ import pickle
+ from typing import Dict, List, Optional, Union
+ 
+ import numpy as np
+-import pyvista as pv
+ import smplx
+ import torch
+ import trimesh
+@@ -692,6 +691,7 @@ def export_armature(armature: BaseArmature, p: str, factor: float = 1.0, f: int
+ 
+ 
+ def export_armature_animation(armature: BaseArmature, p: str, show_anchor: bool = False, animation: bool = True, color: str = 'white'):
++    import pyvista as pv
+     verts = armature.verts.detach().cpu().numpy().squeeze()
+     anchors = armature.palm_anchors.detach().cpu().numpy().squeeze()
+     joints = armature.joints.detach().cpu().numpy().squeeze()
+@@ -751,6 +751,7 @@ def export_armature_animation(armature: BaseArmature, p: str, show_anchor: bool
+ 
+ 
+ def show_armature(armature: BaseArmature, frame: int = 0, color: str = 'white', roll: int = 0):
++    import pyvista as pv
+     verts = armature.verts.detach().cpu().numpy().squeeze()
+     anchors = armature.palm_anchors.detach().cpu().numpy().squeeze()
+     joints = armature.joints.detach().cpu().numpy().squeeze()
+diff --git a/utils/lbs.py b/utils/lbs.py
+index 0aba3a2..851f131 100644
+--- a/utils/lbs.py
++++ b/utils/lbs.py
+@@ -1,7 +1,8 @@
+ from typing import Union
+ 
+ import numpy as np
+-import open3d as o3d
++if __name__ == '__main__':
++    import open3d as o3d
+ import torch
+ import torch.nn.functional as F
+ import trimesh
+diff --git a/utils/mesh.py b/utils/mesh.py
+index ef4f9f5..e9dee0e 100644
+--- a/utils/mesh.py
++++ b/utils/mesh.py
+@@ -1,7 +1,6 @@
+ from typing import List
+ 
+ import numpy as np
+-import open3d as o3d
+ import trimesh
+ from trimesh import Trimesh
+ from trimesh.ray.ray_pyembree import RayMeshIntersector
+@@ -9,6 +8,7 @@ from trimesh.triangles import barycentric_to_points, points_to_barycentric
+ 
+ 
+ def extract_joint_mesh(mesh_data, joint_labels: List[str], mask_threshold: float = 0.0, return_weight: bool = False):
++    import open3d as o3d  # Optional mesh extraction dependency, unused by MANO inference.
+     joint_idxs = [mesh_data['vgrp_label'].tolist().index(l) for l in joint_labels]
+     weight = mesh_data['weight'].copy()
+     for j_label in joint_labels:

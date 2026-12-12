@@ -1,0 +1,42 @@
+{
+  "excluded_id": "test/Capture1/33069/left",
+  "excluded_edge_length_mm": 274.2235431960476,
+  "outcomes": {
+    "xhand": {
+      "frozen_aug": {
+        "complete": 4.385831190768717,
+        "partial": 5.484169055373778,
+        "combined": 4.632647429071794
+      },
+      "human_adapter": {
+        "complete": 2.65562186869239,
+        "partial": 4.160098395792164,
+        "combined": 3.026186913086649
+      }
+    },
+    "wuji": {
+      "frozen_aug": {
+        "complete": 3.7796323215907073,
+        "partial": 5.0095305973703415,
+        "combined": 4.062659158058816
+      },
+      "human_adapter": {
+        "complete": 2.344511098310732,
+        "partial": 3.884455787333722,
+        "combined": 2.7324565280318316
+      }
+    },
+    "shadow": {
+      "frozen_aug": {
+        "complete": 3.657881168772735,
+        "partial": 4.700055866272877,
+        "combined": 3.894690417057385
+      },
+      "human_adapter": {
+        "complete": 2.2418088214947076,
+        "partial": 3.720899800676576,
+        "combined": 2.6146888957076455
+      }
+    }
+  }
+}

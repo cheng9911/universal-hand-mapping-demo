@@ -1,0 +1,36 @@
+hand_joint: G20
+hand_type: left
+calibration_status: sdk_l20_user_selected
+source: /home/franka/linker_hand_python_sdk/linkerhand-python-sdk-main/LinkerHand/utils/mapping.py
+source_constants: [l20_l_min, l20_l_max, l20_l_derict]
+note: User selected the SDK L20 left-hand conversion table for the G20. Reserved channels are fixed to 255.
+urdf_reference: left/linkerhand_l20_left.urdf
+angle_convention: l20_left
+four_finger_abduction: reversed_by_user
+urdf_alignment_note: "Use this project's L20 left URDF and the SDK L20 left table. Per the user's explicit request, reverse only the four finger MCP roll angles before the table: scale -1, offset 0 on channels 6..9. The other 12 angles use scale +1, offset 0. The table's direction -1 remains represented by commands [255, 0]. This direction override is user-selected, not a measured physical calibration."
+joint_calibration:
+  status: l20_left_parameters_unmeasured
+  fitted_joint_count: 0
+  total: 16
+  pending: [independent_urdf_angle_samples, gain, zero_offset, physical_validation]
+channels:
+  - {index: 0, joint: thumb_cmc_pitch, radians: [0.0, 0.87], commands: [255, 0]}
+  - {index: 1, joint: index_mcp_pitch, radians: [0.0, 1.4], commands: [255, 0]}
+  - {index: 2, joint: middle_mcp_pitch, radians: [0.0, 1.4], commands: [255, 0]}
+  - {index: 3, joint: ring_mcp_pitch, radians: [0.0, 1.4], commands: [255, 0]}
+  - {index: 4, joint: pinky_mcp_pitch, radians: [0.0, 1.4], commands: [255, 0]}
+  - {index: 5, joint: thumb_cmc_roll, radians: [-0.297, 0.683], commands: [255, 0]}
+  - {index: 6, joint: index_mcp_roll, urdf_scale: -1.0, urdf_offset_rad: 0.0, radians: [-0.26, 0.26], commands: [255, 0]}
+  - {index: 7, joint: middle_mcp_roll, urdf_scale: -1.0, urdf_offset_rad: 0.0, radians: [-0.26, 0.26], commands: [255, 0]}
+  - {index: 8, joint: ring_mcp_roll, urdf_scale: -1.0, urdf_offset_rad: 0.0, radians: [-0.26, 0.26], commands: [255, 0]}
+  - {index: 9, joint: pinky_mcp_roll, urdf_scale: -1.0, urdf_offset_rad: 0.0, radians: [-0.26, 0.26], commands: [255, 0]}
+  - {index: 10, joint: thumb_cmc_yaw, radians: [0.122, 1.78], commands: [255, 0]}
+  - {index: 11, joint: null, fixed: 255}
+  - {index: 12, joint: null, fixed: 255}
+  - {index: 13, joint: null, fixed: 255}
+  - {index: 14, joint: null, fixed: 255}
+  - {index: 15, joint: thumb_mcp, radians: [0.0, 1.29], commands: [255, 0]}
+  - {index: 16, joint: index_pip, radians: [0.0, 1.08], commands: [255, 0]}
+  - {index: 17, joint: middle_pip, radians: [0.0, 1.08], commands: [255, 0]}
+  - {index: 18, joint: ring_pip, radians: [0.0, 1.08], commands: [255, 0]}
+  - {index: 19, joint: pinky_pip, radians: [0.0, 1.08], commands: [255, 0]}

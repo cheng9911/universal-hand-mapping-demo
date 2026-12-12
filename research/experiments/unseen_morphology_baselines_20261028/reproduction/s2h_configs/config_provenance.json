@@ -1,0 +1,25 @@
+{
+  "native_config_sha256": "6264559871cfc96714fb928da667b5cb6d7278d821cc5bb66151954b791f37df",
+  "method": "Official ASRN/TBSNet, unmodified native training_step/validation_step/configure_optimizers and LightningCLI",
+  "data_adapter": "FrozenMixedDataModule replaces only hard-coded actor/split list, gives original packed domain tensors",
+  "changes": [
+    "left-hand geometry and exact reflection of official auxiliary right-hand observations",
+    "approved auxiliary train roles Aj/BigVegas/Kaya; auxiliary validation SportyGranny",
+    "frozen21-subject training and subject9 validation; subject-balanced padded sequence windows cover all human frames",
+    "CPU runtime; CSV logging; three fixed seeds; retain both native best checkpoints and last instead of every fifth epoch"
+  ],
+  "original_settings_retained": [
+    "100 epochs",
+    "batch64",
+    "8-frame windows",
+    "Adam1e-4",
+    "gradient norm clip0.5",
+    "all native architecture/loss/weights"
+  ],
+  "model_selection": "Native val/mano_semi_rf_dir_err for MANO; val/mixamo_semi_rf_dir_err for skeletal head",
+  "config_sha256": {
+    "seed17.yaml": "6b71d41bd1163c3ad832eea0ab67968c841e234d5c4e2278819764cce3adede6",
+    "seed7.yaml": "2d54e54bb9870e63dbce956cba020b13c15b3c605db799e3720e6e436935b8a9",
+    "seed27.yaml": "5661eae48fb3f5db595a17d8f9cb3d3bb751dbbcc8beca49b8d564f054197ce9"
+  }
+}

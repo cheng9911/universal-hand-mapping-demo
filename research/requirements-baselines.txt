@@ -1,0 +1,29 @@
+# Runnable compatibility environment, not an exact historical solver snapshot.
+--extra-index-url https://download.pytorch.org/whl/cpu
+numpy==1.26.4
+scipy==1.15.3
+torch==2.2.2+cpu
+pytorch-lightning==1.7.7
+torchmetrics==0.10.0
+lightning-utilities==0.9.0
+jsonargparse[signatures]==4.22.1
+pyDeprecate==0.3.2
+tensorboard==2.16.2
+protobuf==4.25.3
+fsspec[http]==2024.6.1
+smplx==0.1.28
+PyYAML==6.0.3
+matplotlib==3.10.9
+Pillow==11.3.0
+trimesh==4.4.9
+embreex==2.17.7.post5
+anytree==2.13.0
+lxml==6.0.2
+pytransform3d==3.14.3
+# Compatible NumPy-1.x solver bindings; exact replay needs the old environment.
+nlopt==2.7.1
+pin==2.7.0
+eigenpy==3.5.1
+cmeel==0.61.0
+importlib-resources==6.4.0
+zipp==3.19.2

@@ -1,0 +1,202 @@
+hand_joint: G20
+hand_type: left
+calibration_status: urdf_range_hardware_trial
+source: /home/franka/linker_hand_python_sdk/linkerhand-python-sdk-main/LinkerHand/utils/mapping.py
+source_constants:
+- l20_l_min
+- l20_l_max
+- l20_l_derict
+note: User-authorized hardware trial of URDF-to-SDK L20 range alignment, 2026-11-08.
+  Not a measured joint calibration.
+urdf_reference: left/linkerhand_l20_left.urdf
+angle_convention: l20_left
+four_finger_abduction: reversed_by_user
+urdf_alignment_note: 'User-authorized hardware trial: align original coupled URDF
+  endpoints with SDK L20 table endpoints; preserve four-finger side direction. Not
+  fitted to physical contact and not a measured angle calibration.'
+joint_calibration:
+  status: declared_range_alignment_not_physical_calibration
+  fitted_joint_count: 0
+  total: 16
+channels:
+- index: 0
+  joint: thumb_cmc_pitch
+  radians:
+  - 0.0
+  - 0.87
+  commands:
+  - 255
+  - 0
+  urdf_scale: 1.10126582278481
+  urdf_offset_rad: 0.0
+- index: 1
+  joint: index_mcp_pitch
+  radians:
+  - 0.0
+  - 1.4
+  commands:
+  - 255
+  - 0
+  urdf_scale: 1.0
+  urdf_offset_rad: 0.0
+- index: 2
+  joint: middle_mcp_pitch
+  radians:
+  - 0.0
+  - 1.4
+  commands:
+  - 255
+  - 0
+  urdf_scale: 1.0
+  urdf_offset_rad: 0.0
+- index: 3
+  joint: ring_mcp_pitch
+  radians:
+  - 0.0
+  - 1.4
+  commands:
+  - 255
+  - 0
+  urdf_scale: 1.0
+  urdf_offset_rad: 0.0
+- index: 4
+  joint: pinky_mcp_pitch
+  radians:
+  - 0.0
+  - 1.4
+  commands:
+  - 255
+  - 0
+  urdf_scale: 1.0
+  urdf_offset_rad: 0.0
+- index: 5
+  joint: thumb_cmc_roll
+  radians:
+  - -0.297
+  - 0.683
+  commands:
+  - 255
+  - 0
+  urdf_scale: 0.8032786885245902
+  urdf_offset_rad: -0.297
+- index: 6
+  joint: index_mcp_roll
+  urdf_scale: -1.5294117647058822
+  urdf_offset_rad: 0.0
+  radians:
+  - -0.26
+  - 0.26
+  commands:
+  - 255
+  - 0
+- index: 7
+  joint: middle_mcp_roll
+  urdf_scale: -1.5294117647058822
+  urdf_offset_rad: 0.0
+  radians:
+  - -0.26
+  - 0.26
+  commands:
+  - 255
+  - 0
+- index: 8
+  joint: ring_mcp_roll
+  urdf_scale: -1.5294117647058822
+  urdf_offset_rad: 0.0
+  radians:
+  - -0.26
+  - 0.26
+  commands:
+  - 255
+  - 0
+- index: 9
+  joint: pinky_mcp_roll
+  urdf_scale: -1.5294117647058822
+  urdf_offset_rad: 0.0
+  radians:
+  - -0.26
+  - 0.26
+  commands:
+  - 255
+  - 0
+- index: 10
+  joint: thumb_cmc_yaw
+  radians:
+  - 0.122
+  - 1.78
+  commands:
+  - 255
+  - 0
+  urdf_scale: 1.1842857142857144
+  urdf_offset_rad: 0.122
+- index: 11
+  joint: null
+  fixed: 255
+- index: 12
+  joint: null
+  fixed: 255
+- index: 13
+  joint: null
+  fixed: 255
+- index: 14
+  joint: null
+  fixed: 255
+- index: 15
+  joint: thumb_mcp
+  radians:
+  - 0.0
+  - 1.29
+  commands:
+  - 255
+  - 0
+  urdf_scale: 1.2285714285714286
+  urdf_offset_rad: 0.0
+- index: 16
+  joint: index_pip
+  radians:
+  - 0.0
+  - 1.08
+  commands:
+  - 255
+  - 0
+  urdf_scale: 0.6878980891719746
+  urdf_offset_rad: 0.0
+- index: 17
+  joint: middle_pip
+  radians:
+  - 0.0
+  - 1.08
+  commands:
+  - 255
+  - 0
+  urdf_scale: 0.6878980891719746
+  urdf_offset_rad: 0.0
+- index: 18
+  joint: ring_pip
+  radians:
+  - 0.0
+  - 1.08
+  commands:
+  - 255
+  - 0
+  urdf_scale: 0.6878980891719746
+  urdf_offset_rad: 0.0
+- index: 19
+  joint: pinky_pip
+  radians:
+  - 0.0
+  - 1.08
+  commands:
+  - 255
+  - 0
+  urdf_scale: 0.6878980891719746
+  urdf_offset_rad: 0.0
+model_bindings:
+  urdf_sha256: 2c29f77a892d026ad92dfba6a61b3c5b70e90784c4a6dabdc09503f7f0209e3e
+  sdk_table_sha256: 8fd0cbb5d6ccf6d44bbc801d8dd4006d19dd3a1d085a22c472b4f495076aa893
+hardware_trial:
+  authorized_for: left G20; project L20 left URDF and SDK L20 left table
+  authorized_on: '2026-11-08'
+  physical_validation: pending
+  source_preview: work/live_control_validation/pinky_command_audit_20261108/l20_range_alignment_preview.yaml
+  source_preview_sha256: 9c4291b41cac191ef80cabd42a56c2831c02083fc35b08c8e0deb9f10f80c54b

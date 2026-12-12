@@ -1,0 +1,45 @@
+# L20 adaptation of dex-retargeting's VectorOptimizer (no learned decoder).
+# Tip links are fixed mesh-end markers added to an ephemeral optimizer URDF.
+# The displayed/sent robot remains the original, fingerprinted L20 URDF.
+retargeting:
+  type: vector
+  scaling_factor: 1.4
+  normal_delta: 0.004
+  huber_delta: 0.02
+  # The existing UHM adaptive joint filter remains responsible for filtering.
+  low_pass_alpha: 1.0
+  target_origin_link_names:
+    - thumb_metacarpals
+    - thumb_proximal
+    - thumb_metacarpals
+    - index_proximal
+    - index_middle
+    - index_proximal
+    - middle_proximal
+    - middle_middle
+    - middle_proximal
+    - ring_proximal
+    - ring_middle
+    - ring_proximal
+    - pinky_proximal
+    - pinky_middle
+    - pinky_proximal
+  target_task_link_names:
+    - thumb_proximal
+    - uhm_thumb_tip
+    - uhm_thumb_tip
+    - index_middle
+    - uhm_index_tip
+    - uhm_index_tip
+    - middle_middle
+    - uhm_middle_tip
+    - uhm_middle_tip
+    - ring_middle
+    - uhm_ring_tip
+    - uhm_ring_tip
+    - pinky_middle
+    - uhm_pinky_tip
+    - uhm_pinky_tip
+  target_link_human_indices:
+    - [1, 2, 1, 5, 6, 5, 9, 10, 9, 13, 14, 13, 17, 18, 17]
+    - [2, 4, 4, 6, 8, 8, 10, 12, 12, 14, 16, 16, 18, 20, 20]
