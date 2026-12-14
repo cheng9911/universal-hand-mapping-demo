@@ -2,13 +2,15 @@
 
 [English](README.md) · **简体中文**
 
-**[项目网站](https://cheng9911.github.io/universal-hand-mapping-demo/) · [24 秒映射视频](https://cheng9911.github.io/universal-hand-mapping-demo/assets/five-mano-six-hand-retargeting.mp4) · [交互演示](https://cheng9911.github.io/universal-hand-mapping-demo/#explorer) · [复现实验指南](research/REPRODUCTION.md)**
+**[项目网站](https://cheng9911.github.io/universal-hand-mapping-paper/) · [24 秒映射视频](https://cheng9911.github.io/universal-hand-mapping-paper/assets/five-mano-six-hand-retargeting.mp4) · [交互演示](https://cheng9911.github.io/universal-hand-mapping-paper/#explorer) · [复现实验指南](research/REPRODUCTION.md)**
 
 选择动作和 MANO 手型，同步对比四款训练手和两款未见手。
 
-[![选择动作和 MANO 手型，同步对比四款训练手和两款未见手。](assets/motion-comparison.png)](https://cheng9911.github.io/universal-hand-mapping-demo/#explorer)
+[![选择动作和 MANO 手型，同步对比四款训练手和两款未见手。](assets/motion-comparison.png)](https://cheng9911.github.io/universal-hand-mapping-paper/#explorer)
 
 跨被试 MPJPE 为 **0.470 mm**。LinkerHand 端到端 RMSE 从 **16.444 mm** 降至 **5.428 mm**。XHand 和 Wuji 仅评估 IK 前的关节坐标。
+
+[基线对比](https://cheng9911.github.io/universal-hand-mapping-paper/#results) · [四手 IK](https://cheng9911.github.io/universal-hand-mapping-paper/#results-ik) · [未见手泛化](https://cheng9911.github.io/universal-hand-mapping-paper/#results-unseen) · [消融实验](https://cheng9911.github.io/universal-hand-mapping-paper/#results-ablations)
 
 <details>
 <summary><strong>五分钟运行预训练模型</strong></summary>
@@ -16,8 +18,8 @@
 以下命令使用 Python 3.10，在 CPU 上运行。示例自带权重，以及一帧按几何规则构造的源姿态和一个对齐的 Inspire Custom 静止骨架。它用于验证输入输出接口；论文误差需在对应测试集上计算。
 
 ```bash
-git clone https://github.com/cheng9911/universal-hand-mapping-demo.git
-cd universal-hand-mapping-demo
+git clone https://github.com/cheng9911/universal-hand-mapping-paper.git
+cd universal-hand-mapping-paper
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r research/requirements.txt

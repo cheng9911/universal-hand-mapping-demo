@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#f2f5f9">
   <title>Shared Motion Representation for Cross-Morphology Human Hand Retargeting</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=figure1">
-  <script src="site.js?v=figure1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=results1">
+  <script src="site.js?v=results1" defer></script>
   <script type="module" src="explorer.js?v=figure"></script>
 </head>
 <body>
@@ -22,7 +22,7 @@
       <a href="#demos" data-view="demos"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM10 9l5 3-5 3z"/></svg>Video</a>
       <a href="#hardware" data-view="hardware"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v12H3zM15.5 13.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0"/></svg>Hardware</a>
       <a href="#results" data-view="results"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 16v-4m5 4V5m5 11V9"/></svg>Results</a>
-      <a href="https://github.com/cheng9911/universal-hand-mapping-demo"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11 11 0 0 1 5.9 0C17.4 4.9 18.4 5.2 18.4 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg>Code</a>
+      <a href="https://github.com/cheng9911/universal-hand-mapping-paper"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11 11 0 0 1 5.9 0C17.4 4.9 18.4 5.2 18.4 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg>Code</a>
     </nav>
   </header>
   <main id="main" tabindex="-1">
@@ -143,40 +143,200 @@
     </section>
 
     <section id="results" aria-label="Method and results">
-      <div class="findings">
-        <div id="method">
-          <h2>From landmarks to joint commands</h2>
-          <p>We encode 16 wrist-aligned landmarks as 15 unit bone directions. A decoder uses the target hand’s bone lengths to predict joint positions. Inverse kinematics (IK) then enforces joint limits and actuator couplings.</p>
-          <p>On five held-out subjects, mean per-joint position error was <strong>0.470 mm</strong>. On LinkerHand L20, end-to-end RMSE fell <strong>67.0%</strong>, from 16.444 mm with auto-scaled Vector B to <strong>5.428 mm</strong>.</p>
-          <p>Mapping and IK took <strong>2.17–3.77 ms</strong> per frame across the four trained hands on one CPU thread, excluding perception and I/O.</p>
-          <a href="https://github.com/cheng9911/universal-hand-mapping-demo#paper-results">Experiment data and code</a>
-        </div>
-        <div>
-          <h2>Transfer to unseen hands</h2>
-          <p>A separate frozen decoder takes aligned rest geometry with 16 known point correspondences. We tested 4,053 clean MANO frames per hand.</p>
-      <div class="table-frame">
-        <table>
-          <caption class="sr-only">Coordinate RMSE for XHand and Wuji in millimeters</caption>
-          <thead><tr><th scope="col">Coordinate RMSE (mm)</th><th scope="col">XHand</th><th scope="col">Wuji</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Full rest-vector MLP</th><td>19.144</td><td>9.031</td></tr>
-            <tr><th scope="row">Known-palm geometric control</th><td>10.979</td><td>4.714</td></tr>
-            <tr class="featured"><th scope="row">Frozen geometry-conditioned decoder</th><td>0.456</td><td>0.220</td></tr>
-          </tbody>
-        </table>
+      <div class="result-menu" role="navigation" aria-label="Experiments">
+        <a href="#results">Benchmarks</a>
+        <a href="#results-ik">Four-hand IK</a>
+        <a href="#results-unseen">Unseen hands</a>
+        <a href="#results-ablations">Ablations</a>
       </div>
-          <p class="note">These errors compare joint coordinates before IK with a forward-kinematics reference under the same articulation.</p>
-        </div>
-      </div>
-      <details class="expandable">
-        <summary>See the end-to-end accuracy and latency benchmark</summary>
-        <figure>
-          <a href="assets/performance-summary.webp"><img src="assets/performance-summary.webp" width="2200" height="550" loading="lazy" alt="Three-panel benchmark showing LinkerHand accuracy and latency comparisons, plus latency distributions over four robot hands."></a>
-          <figcaption>Matched LinkerHand comparison and compute-time distributions for the four supported hands.</figcaption>
-        </figure>
-      </details>
-    </section>
 
+      <article data-result="results" aria-label="Matched comparisons">
+        <div class="findings">
+          <div>
+            <h2>Cross-subject transfer</h2>
+            <p>Across 16,212 mappings between five held-out people, our model reduced joint error by <strong>85.7%</strong> relative to Semantics2Hands (S2H).</p>
+          <figure class="comparison">
+            <figcaption>Mean per-joint position error (mm) · lower is better</figcaption>
+            <ul>
+              <li><span>Vector A</span><span class="track" aria-hidden="true"><i style="width:94.938%"></i></span><strong>8.544</strong></li>
+              <li><span>Vector B</span><span class="track" aria-hidden="true"><i style="width:87.233%"></i></span><strong>7.851</strong></li>
+              <li><span>Semantics2Hands</span><span class="track" aria-hidden="true"><i style="width:36.605%"></i></span><strong>3.294</strong></li>
+              <li><span>Ours</span><span class="track" aria-hidden="true"><i style="width:5.221%"></i></span><strong>0.470</strong></li>
+            </ul>
+          </figure>
+            <p class="note">The three-seed mean was <strong>0.470 ± 0.004 mm</strong> (SD). We mapped each of 4,053 frames to the other four subjects.</p>
+          </div>
+          <div>
+            <h2>LinkerHand L20</h2>
+            <p>On the same test motions, our pipeline reduced end-to-end error by <strong>67.0%</strong> relative to Vector B with automatic scaling.</p>
+          <figure class="comparison">
+            <figcaption>End-to-end coordinate RMSE (mm) · lower is better</figcaption>
+            <ul>
+              <li><span>Direct Vector A</span><span class="track" aria-hidden="true"><i style="width:97.558%"></i></span><strong>24.390</strong></li>
+              <li><span>Direct Vector B</span><span class="track" aria-hidden="true"><i style="width:65.776%"></i></span><strong>16.444</strong></li>
+              <li><span>S2H + Custom IK</span><span class="track" aria-hidden="true"><i style="width:79.721%"></i></span><strong>19.930</strong></li>
+              <li><span>Ours + Custom IK</span><span class="track" aria-hidden="true"><i style="width:21.710%"></i></span><strong>5.428</strong></li>
+            </ul>
+          </figure>
+            <p class="note">S2H and our decoder used the same constrained IK solver. This matched test used the original checkpoints.</p>
+          </div>
+        </div>
+        <details class="expandable" id="method">
+          <summary>Method and all 20 subject pairs</summary>
+          <p>We encode 16 wrist-aligned landmarks as 15 unit bone directions. A decoder uses target bone lengths to predict joint positions. For robot control, constrained inverse kinematics (IK) enforces joint limits and actuator couplings.</p>
+          <figure>
+            <a href="assets/subject-pairs.png"><img src="assets/subject-pairs.png" width="1800" height="529" loading="lazy" alt="Joint errors across 20 ordered subject pairs. Our model ranges from 0.30 to 0.73 mm at the displayed precision."></a>
+            <figcaption>Rows identify the source subject and columns the target. Each cell shows MPJPE in mm on the same color scale. Self-mappings are excluded.</figcaption>
+          </figure>
+          <p>Mean per-joint position error (MPJPE) averages 3D distances. Coordinate RMSE averages squared errors over 48 coordinates before taking the square root. Both use a forward-kinematics reference with the same articulation.</p>
+        </details>
+        <details class="expandable">
+          <summary>Matched LinkerHand latency and benchmark figure</summary>
+          <table>
+            <caption class="sr-only">Matched LinkerHand timings in milliseconds</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">Mean (ms)</th><th scope="col">P95 (ms)</th><th scope="col">Max (ms)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Direct Vector A</th><td>13.543</td><td>26.251</td><td>62.393</td></tr>
+              <tr><th scope="row">Direct Vector B</th><td>17.381</td><td>31.548</td><td>91.591</td></tr>
+              <tr><th scope="row">S2H + Custom IK</th><td>57.991</td><td>63.140</td><td>85.214</td></tr>
+              <tr class="featured"><th scope="row">Ours + Custom IK</th><td>3.973</td><td>6.126</td><td>12.343</td></tr>
+            </tbody>
+          </table>
+          <figure>
+            <a href="assets/performance-summary.webp"><img src="assets/performance-summary.webp" width="2200" height="550" loading="lazy" alt="LinkerHand error and timing comparisons alongside four-hand latency distributions."></a>
+            <figcaption>Panels A and B compare the original checkpoints. Panel C shows the shared four-hand model. Timings exclude perception and I/O.</figcaption>
+          </figure>
+        </details>
+          <div class="data-files">Data <a href="https://github.com/cheng9911/universal-hand-mapping-paper/blob/main/research/experiments/unseen_morphology_baselines_20261028/results/deterministic_20261029/main_metrics.csv">Human accuracy</a><a href="https://github.com/cheng9911/universal-hand-mapping-paper/blob/main/research/experiments/unseen_morphology_baselines_20261028/results/deterministic_20261029/robot_metrics.csv">LinkerHand accuracy</a><a href="https://github.com/cheng9911/universal-hand-mapping-paper/blob/main/research/experiments/unseen_morphology_baselines_20261028/results/robot_latency_repeat_20261029/TIMING_REPORT.md">Timing report</a></div>
+      </article>
+
+      <article data-result="results-ik" aria-label="Four-hand accuracy and timing">
+        <div class="findings">
+          <div>
+            <h2>Where does the error arise?</h2>
+            <p>Replacing predicted targets with reference targets changed end-to-end RMSE by <strong>less than 0.019 mm</strong> on every hand.</p>
+          <table>
+            <caption class="sr-only">Coordinate RMSE in millimeters</caption>
+            <thead><tr><th scope="col">Hand</th><th scope="col">Decoder</th><th scope="col">Tracking</th><th scope="col">E2E</th><th scope="col">Ref. IK</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">LinkerHand</th><td>0.448</td><td>5.384</td><td>5.422</td><td>5.419</td></tr>
+              <tr><th scope="row">Inspire</th><td>0.597</td><td>6.133</td><td>6.077</td><td>6.088</td></tr>
+              <tr><th scope="row">Ability</th><td>0.604</td><td>4.893</td><td>4.916</td><td>4.898</td></tr>
+              <tr><th scope="row">SVH</th><td>0.589</td><td>8.286</td><td>8.356</td><td>8.352</td></tr>
+            </tbody>
+          </table>
+            <p class="note">All values are coordinate RMSE in mm. Tracking compares the robot pose to the decoded target. E2E compares it to the reference. Ref. IK feeds that reference to the same solver.</p>
+          </div>
+          <div>
+            <h2>Single-thread latency</h2>
+            <p>All <strong>48,636</strong> measurements met the 60 Hz budget. <strong>99.75%</strong> finished within 10 ms. IK took over 97% of the compute time.</p>
+          <table>
+            <caption class="sr-only">Mapping and IK time per frame</caption>
+            <thead><tr><th scope="col">Hand</th><th scope="col">Mean (ms)</th><th scope="col">P95 (ms)</th><th scope="col">Max (ms)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">LinkerHand</th><td>3.77</td><td>5.76</td><td>11.67</td></tr>
+              <tr><th scope="row">Inspire</th><td>2.17</td><td>3.12</td><td>7.58</td></tr>
+              <tr><th scope="row">Ability</th><td>2.33</td><td>3.69</td><td>7.47</td></tr>
+              <tr><th scope="row">SVH</th><td>2.71</td><td>3.67</td><td>10.31</td></tr>
+            </tbody>
+          </table>
+            <p class="note">We timed mapping and IK on one Intel Core i9-13900 CPU thread after warm-up, excluding perception and I/O. Means and P95s are averaged over three seeds. Max is the largest observation.</p>
+          </div>
+        </div>
+        <details class="expandable">
+          <summary>Shared model, joint limits and solver convergence</summary>
+          <p>The shared model used 30,000 updates and three seeds, giving 5.422 mm on LinkerHand. The original matched comparison used separate checkpoints and gave 5.428 mm.</p>
+          <p>All outputs satisfied the modeled limits and couplings. The solver missed its convergence criterion on 125 of 48,636 solves. No solve used a fallback. These are kinematic measurements. Physical trials assessed pose matching qualitatively.</p>
+        </details>
+          <div class="data-files">Data <a href="https://github.com/cheng9911/universal-hand-mapping-paper/blob/main/research/experiments/multi_robot_ik_revalidation_20261030/results/summary.csv">Four-hand measurements</a></div>
+      </article>
+
+      <article data-result="results-unseen" aria-label="Unseen hand geometry">
+        <div class="findings">
+          <div>
+            <h2>Clean MANO inputs</h2>
+            <p>Neither XHand nor Wuji appeared in training. The frozen decoder used aligned rest geometry and 16 known point correspondences on <strong>4,053 frames</strong> per hand.</p>
+          <table>
+            <caption class="sr-only">Unseen geometry on clean inputs</caption>
+            <thead><tr><th scope="col">Coordinate RMSE (mm)</th><th scope="col">XHand</th><th scope="col">Wuji</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Full rest-vector MLP</th><td>19.144</td><td>9.031</td></tr>
+              <tr><th scope="row">Known-palm control</th><td>10.979</td><td>4.714</td></tr>
+              <tr class="featured"><th scope="row">Frozen geometry decoder</th><td>0.456</td><td>0.220</td></tr>
+            </tbody>
+          </table>
+            <p class="note">The MLP baseline trained for 5,000 updates on four targets with human-aligned finger directions. The unseen hands retain their native rest directions.</p>
+          </div>
+          <div>
+            <h2>Observed hand keypoints</h2>
+            <p>On <strong>3,220 fully observed frames</strong> per hand, we tested all three variants on the same palm-aligned InterHand2.6M keypoints.</p>
+          <table>
+            <caption class="sr-only">Unseen geometry on observed keypoints</caption>
+            <thead><tr><th scope="col">Coordinate RMSE (mm)</th><th scope="col">XHand</th><th scope="col">Wuji</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Clean MANO training</th><td>9.378</td><td>6.456</td></tr>
+              <tr><th scope="row">Gaussian augmentation</th><td>4.386</td><td>3.780</td></tr>
+              <tr class="featured"><th scope="row">Human annotation refit</th><td>2.656</td><td>2.345</td></tr>
+            </tbody>
+          </table>
+            <p class="note">Refitting output coefficients on 11,370 annotated frames from 21 training subjects cut error by about 40% versus Gaussian augmentation. It used no target-hand data.</p>
+          </div>
+        </div>
+        <p class="scope-note">We score joint coordinates <strong>before IK</strong> against a shared-articulation reference. IK is for display only.</p>
+          <div class="data-files">Data <a href="https://github.com/cheng9911/universal-hand-mapping-paper/blob/main/research/experiments/frozen_external_frontend_20261210/results.json">Decoder results</a></div>
+      </article>
+
+      <article data-result="results-ablations" aria-label="Training and decoder ablations">
+        <div class="findings">
+          <div>
+            <h2>Target coverage</h2>
+            <p>Including a robot’s intermediate skeleton reduced reconstruction error by <strong>70.4–87.0%</strong> without new motion capture or robot annotations.</p>
+          <table>
+            <caption class="sr-only">Target coverage, coordinate RMSE in millimeters</caption>
+            <thead><tr><th scope="col">Hand</th><th scope="col">Held out</th><th scope="col">Included</th><th scope="col">Reduction</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Inspire</th><td>13.805</td><td>1.798</td><td>87.0%</td></tr>
+              <tr><th scope="row">Ability</th><td>5.660</td><td>1.673</td><td>70.4%</td></tr>
+              <tr><th scope="row">SVH</th><td>10.023</td><td>1.628</td><td>83.8%</td></tr>
+            </tbody>
+          </table>
+            <p class="note">Coordinate RMSE (mm) before IK. This exploratory test used the length decoder, 5,000 updates and seed 7. We held out one target at a time.</p>
+          </div>
+          <div>
+            <h2>Training recipe</h2>
+            <p>Expanding training from 9 to 21 subjects lowered LinkerHand target error from <strong>0.616 to 0.520 mm</strong>.</p>
+          <table>
+            <caption class="sr-only">Training changes, coordinate RMSE in millimeters</caption>
+            <thead><tr><th scope="col">Training configuration</th><th scope="col">Human</th><th scope="col">LinkerHand</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">9 subjects</th><td>0.527</td><td>0.616</td></tr>
+              <tr><th scope="row">21 subjects</th><td>0.366</td><td>0.520</td></tr>
+              <tr><th scope="row">+ Subject balancing</th><td>0.364</td><td>0.530</td></tr>
+              <tr><th scope="row">+ Multi-target training and length augmentation</th><td>0.387</td><td>0.504</td></tr>
+              <tr><th scope="row">Same recipe with raw coordinates</th><td>0.424</td><td>0.590</td></tr>
+            </tbody>
+          </table>
+            <p class="note">Coordinate RMSE (mm) before IK, averaged over three seeds at 12,000 updates. The final row uses raw coordinates instead of unit directions.</p>
+          </div>
+        </div>
+        <details class="expandable">
+          <summary>Bone lengths versus full rest vectors</summary>
+          <p>With all four targets included, a 45D rest-vector decoder reduced mean robot target error (mm) from 0.560 to 0.523 mm compared with the 15D bone-length decoder. Both trained for 30,000 updates across three seeds.</p>
+          <table>
+            <caption class="sr-only">Decoder comparison over four robot targets</caption>
+            <thead><tr><th scope="col">Target</th><th scope="col">Lengths (15D)</th><th scope="col">Rest vectors (45D)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">LinkerHand</th><td>0.448</td><td>0.404</td></tr>
+              <tr><th scope="row">Inspire</th><td>0.597</td><td>0.564</td></tr>
+              <tr><th scope="row">Ability</th><td>0.604</td><td>0.570</td></tr>
+              <tr><th scope="row">SVH</th><td>0.589</td><td>0.556</td></tr>
+              <tr class="featured"><th scope="row">Mean</th><td>0.560</td><td>0.523</td></tr>
+            </tbody>
+          </table>
+        </details>
+          <div class="data-files">Data <a href="https://github.com/cheng9911/universal-hand-mapping-paper/blob/main/research/experiments/multi_robot_condition_pilot_20261030/results/summary.csv">Target coverage</a><a href="https://github.com/cheng9911/universal-hand-mapping-paper/blob/main/research/experiments/shared_motion_expansion/results/summary.csv">Training recipe</a><a href="https://github.com/cheng9911/universal-hand-mapping-paper/blob/main/research/experiments/multi_robot_condition_training_20261030/results/summary.csv">Decoder comparison</a></div>
+      </article>
+    </section>
   </main>
 </body>
 </html>

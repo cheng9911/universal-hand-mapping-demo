@@ -2,13 +2,15 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-**[Project website](https://cheng9911.github.io/universal-hand-mapping-demo/) · [24-second comparison](https://cheng9911.github.io/universal-hand-mapping-demo/assets/five-mano-six-hand-retargeting.mp4) · [Interactive demo](https://cheng9911.github.io/universal-hand-mapping-demo/#explorer) · [Reproduction guide in Chinese](research/REPRODUCTION.md)**
+**[Project website](https://cheng9911.github.io/universal-hand-mapping-paper/) · [24-second comparison](https://cheng9911.github.io/universal-hand-mapping-paper/assets/five-mano-six-hand-retargeting.mp4) · [Interactive demo](https://cheng9911.github.io/universal-hand-mapping-paper/#explorer) · [Reproduction guide in Chinese](research/REPRODUCTION.md)**
 
 Choose a motion and a MANO hand size to compare four training targets with two unseen hands.
 
-[![Choose a motion and a MANO hand size to compare four training targets with two unseen hands.](assets/motion-comparison.png)](https://cheng9911.github.io/universal-hand-mapping-demo/#explorer)
+[![Choose a motion and a MANO hand size to compare four training targets with two unseen hands.](assets/motion-comparison.png)](https://cheng9911.github.io/universal-hand-mapping-paper/#explorer)
 
 Cross-subject MPJPE was **0.470 mm**. LinkerHand end-to-end RMSE fell from **16.444 to 5.428 mm**. For XHand and Wuji, we evaluate joint coordinates before IK.
+
+[Benchmarks](https://cheng9911.github.io/universal-hand-mapping-paper/#results) · [Four-hand IK](https://cheng9911.github.io/universal-hand-mapping-paper/#results-ik) · [Unseen hands](https://cheng9911.github.io/universal-hand-mapping-paper/#results-unseen) · [Ablations](https://cheng9911.github.io/universal-hand-mapping-paper/#results-ablations)
 
 <details>
 <summary><strong>Run a pretrained decoder</strong></summary>
@@ -16,8 +18,8 @@ Cross-subject MPJPE was **0.470 mm**. LinkerHand end-to-end RMSE fell from **16.
 The example runs on a CPU with Python 3.10. It includes pretrained weights, a synthetic source pose, and an aligned Inspire *Custom* rest skeleton. Use it to check the inference interface. The paper’s error metrics require the corresponding test data.
 
 ```bash
-git clone https://github.com/cheng9911/universal-hand-mapping-demo.git
-cd universal-hand-mapping-demo
+git clone https://github.com/cheng9911/universal-hand-mapping-paper.git
+cd universal-hand-mapping-paper
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r research/requirements.txt

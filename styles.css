@@ -175,3 +175,58 @@ thead {background:var(--paper)}
 @media(prefers-reduced-motion:no-preference) {
   header h1,nav,.explorer-player {animation:reveal .32s ease-out}
 }
+
+/* Each experiment has a stable link and independent tables. */
+#results {padding-block:clamp(16px,2vw,26px)}
+.result-menu,.data-files {display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px}
+.result-menu {justify-content:center;margin:0 auto 18px;font-size:var(--body)}
+.result-menu a {padding:8px 14px;text-align:center;border-radius:6px;text-decoration:none;font-weight:600;color:var(--muted)}
+.result-menu a[aria-current],.result-menu a:hover {background:var(--tint);color:var(--blue)}
+#results .findings {gap:clamp(24px,4vw,60px);grid-template-columns:repeat(2,minmax(0,1fr))}
+#results .findings>div {display:grid;grid-template-rows:auto auto 1fr auto;grid-row:span 4;grid-template-rows:subgrid;gap:0}
+#results .findings>div>table {align-self:start}
+#results .findings p {margin:10px 0 14px;text-wrap:pretty}
+#results .findings .note {margin:12px 0 0}
+#results .expandable {margin-top:12px}
+#results .expandable p,#results .expandable table {margin:14px 0}
+#results .expandable table {max-width:680px}
+.scope-note {margin-top:20px}
+.comparison {font-size:var(--small)}
+.comparison figcaption {color:var(--muted)}
+.comparison ul {list-style:none;margin:6px 0 0;padding:0}
+.comparison li {display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;line-height:2.15;font-variant-numeric:tabular-nums}
+.comparison strong {text-align:right}
+.comparison .track {background:var(--paper);height:12px}
+.comparison i {display:block;background:#99acc7;height:100%}
+.comparison li:last-child {color:var(--blue);font-weight:700}
+.comparison li:last-child i {background:var(--blue)}
+.data-files {font-size:var(--small);margin-top:18px;color:var(--muted)}
+#results th,#results td {padding:7px 7px}
+#results th:first-child {overflow-wrap:anywhere}
+@media(max-width:980px) {
+  #results .findings {grid-template-columns:1fr}
+  #results .findings>div {display:block}
+  .result-menu {gap:4px;margin-bottom:20px}
+  #results .comparison,#results .note,.data-files {font-size:15px}
+}
+@media(max-width:680px) {
+  .result-menu {display:grid;grid-template-columns:1fr 1fr;font-size:15px}
+  .result-menu a {padding:8px 3px}
+  #results .comparison,#results .note,.data-files {font-size:14px}
+  .comparison li {grid-template-columns:8.8em minmax(0,1fr) 3.4em;gap:6px}
+  #results th,#results td {padding:8px 4px}
+  #results th {overflow-wrap:anywhere}
+  .data-files {gap:6px 12px}
+}
+@media(max-width:385px) {
+  #results {padding-inline:10px}
+  #results th,#results td {padding:7px 2px}
+  [data-result="results-ik"] th:first-child {max-width:5.5em}
+}
+@media(min-width:981px) and (max-height:810px) {
+  #results {padding-block:14px}
+  #results .findings p {margin:8px 0}
+  #results .findings .note {margin:8px 0 0}
+  #results .data-files {margin-top:12px}
+  #results .scope-note {font-size:15px;margin-top:12px}
+}
