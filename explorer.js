@@ -136,7 +136,7 @@ function draw() {
     const height = Math.round(viewport.height);
     if (width < 1 || height < 1) continue;
     const ratio = width / height;
-    const span = catalog.view.halfSpan;
+    const span = catalog.view.halfSpan * .91;
     camera.left = -span * Math.max(1, ratio);
     camera.right = -camera.left;
     camera.top = span * Math.max(1, 1 / ratio);
@@ -181,6 +181,7 @@ function setPlayback(isPlaying) {
   cancelAnimationFrame(playbackFrame);
   selection.playing = isPlaying;
   playButton.textContent = isPlaying ? "Pause" : "Play";
+  playButton.dataset.playing = String(isPlaying);
   if (isPlaying) {
     frameOrigin = performance.now() - selection.frame * (1000 / catalog.fps);
     document.querySelectorAll("video").forEach((v) => v.pause());
@@ -226,7 +227,7 @@ async function updateClip() {
     selection.clip = parseClip(buffer);
     if (selection.motionId !== seq.id) selection.frame = 0;
     selection.motionId = seq.id;
-    shapeCaption.textContent = `${size.label} · ${size.palmWidthMm.toFixed(1)} mm palm width`;
+    shapeCaption.textContent = `${size.label} · ${size.palmWidthMm.toFixed(1)} mm`;
     status.textContent = `${seq.label} · ${size.label.toLowerCase()} MANO · six robot trajectories`;
     root.dataset.selection = `${seq.id}-${size.id}`;
     root.dataset.loading = "false";
@@ -284,6 +285,8 @@ async function start() {
     });
     document.querySelectorAll("video").forEach((v) => v.addEventListener("play", () => setPlayback(false)));
     document.addEventListener("visibilitychange", () => { if (document.hidden) setPlayback(false); });
+    new MutationObserver(() => { if (root.closest("[hidden]")) setPlayback(false); })
+      .observe(root.closest("section"), { attributes: true, attributeFilter: ["hidden"] });
     observer = new ResizeObserver(resize);
     observer.observe(stage);
     resize();

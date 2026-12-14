@@ -2,13 +2,16 @@
 
 [English](README.md) · **简体中文**
 
-将同一段人手运动映射到不同尺寸的人手和异构机器人手。第一阶段提取 15 根骨骼的单位方向，根据目标手的静止几何解码 16 个关节原点。第二阶段通过带关节限位和驱动耦合约束的逆运动学（IK）求解机器人指令。
-
 **[项目网站](https://cheng9911.github.io/universal-hand-mapping-demo/) · [24 秒映射视频](https://cheng9911.github.io/universal-hand-mapping-demo/assets/five-mano-six-hand-retargeting.mp4) · [交互演示](https://cheng9911.github.io/universal-hand-mapping-demo/#explorer) · [复现实验指南](research/REPRODUCTION.md)**
 
-网页可以切换 5 种动作、3 档 MANO 手型和 6 款目标手。视频左侧为 MANO 输入，中间为训练覆盖的 LinkerHand L20、Inspire、Ability 和 SCHUNK SVH，右侧为训练留出的 XHand 和 Wuji。后两款手的动画在冻结前端之后额外使用可视化 IK。外部手的定量实验在前端关节坐标处评分。
+选择动作和 MANO 手型，同步对比四款训练手和两款未见手。
 
-## 五分钟运行预训练模型
+[![选择动作和 MANO 手型，同步对比四款训练手和两款未见手。](assets/motion-comparison.png)](https://cheng9911.github.io/universal-hand-mapping-demo/#explorer)
+
+跨被试 MPJPE 为 **0.470 mm**。LinkerHand 端到端 RMSE 从 **16.444 mm** 降至 **5.428 mm**。XHand 和 Wuji 仅评估 IK 前的关节坐标。
+
+<details>
+<summary><strong>五分钟运行预训练模型</strong></summary>
 
 以下命令使用 Python 3.10，在 CPU 上运行。示例自带权重，以及一帧按几何规则构造的源姿态和一个对齐的 Inspire Custom 静止骨架。它用于验证输入输出接口；论文误差需在对应测试集上计算。
 
@@ -34,7 +37,15 @@ python -c "import numpy as np; p=np.load('prediction.npz')['prediction_m']; prin
 
 默认种子为 7，可通过 `--seed 17` 或 `--seed 27` 选择相应检查点。四手的 30,000 步 MLP 和外部手实验中的 5,000 步 MLP 对照来自不同训练设置。
 
-## 论文结果及对应代码
+</details>
+
+<a name="paper-results"></a>
+<details>
+<summary><strong>论文结果及对应代码</strong></summary>
+
+将同一段人手运动映射到不同尺寸的人手和异构机器人手。第一阶段提取 15 根骨骼的单位方向，根据目标手的静止几何解码 16 个关节原点。第二阶段通过带关节限位和驱动耦合约束的逆运动学（IK）求解机器人指令。
+
+网页可以切换 5 种动作、3 档 MANO 手型和 6 款目标手。视频左侧为 MANO 输入，中间为训练覆盖的 LinkerHand L20、Inspire、Ability 和 SCHUNK SVH，右侧为训练留出的 XHand 和 Wuji。后两款手的动画在冻结前端之后额外使用可视化 IK。外部手的定量实验在前端关节坐标处评分。
 
 | 问题 | 测试条件 | 论文报告值 | 实现或结果 |
 |---|---|---|---|
@@ -45,7 +56,10 @@ python -c "import numpy as np; p=np.load('prediction.npz')['prediction_m']; prin
 
 MPJPE 对每个关节计算三维欧氏距离后取平均。逐坐标 RMSE 则对点和 xyz 分量一起取均方根。参考坐标通过相同关节运动驱动目标骨架的前向运动学获得。四手计时包含特征计算、解码、坐标变换和 IK，采集、感知、通信与电机执行在计时范围之外。硬件演示为 LinkerHand L20 和 Inspire 的定性姿态对照。
 
-## 复现了哪些外部工作
+</details>
+
+<details>
+<summary><strong>复现了哪些外部工作 · Semantics2Hands, dex-retargeting</strong></summary>
 
 | 论文或项目 | 本仓库实际运行的内容 | 本项目做的适配 |
 |---|---|---|
@@ -55,7 +69,10 @@ MPJPE 对每个关节计算三维欧氏距离后取平均。逐坐标 RMSE 则�
 
 重用这些比较结果时，请同时引用对应原论文，并说明这里使用了统一的输入、数据划分和目标骨架。[冻结配置与匹配清单](research/experiments/unseen_morphology_baselines_20261028/reproduction/) · [上游源码核验](research/experiments/unseen_morphology_baselines_20261028/results/deterministic_20261029/provenance/upstream_integrity.json)
 
-## 数据、模型和代码致谢
+</details>
+
+<details>
+<summary><strong>数据、模型和代码致谢</strong></summary>
 
 - **InterHand2.6M** 提供被试、动作及手部标注，**MANO** 提供人体手部模型，**SMPL-X** 实现用于核查蒙皮。原始标注和 MANO 模型文件按各自条款从作者处获取。[InterHand2.6M](https://github.com/facebookresearch/InterHand2.6M) · [数据集论文](https://doi.org/10.1007/978-3-030-58565-5_33) · [MANO 项目与论文](https://mano.is.tue.mpg.de/) · [SMPL-X](https://github.com/vchoutas/smplx)
 - **PyTorch3D** 的旋转变换用于 Semantics2Hands 对照。实时观测代码使用 **MediaPipe**，网页渲染使用 **Three.js**，对照视频使用 **Blender**。[PyTorch3D 固定版本](https://github.com/facebookresearch/pytorch3d/tree/297020a4b1d7492190cb4a909cafbd2c81a12cb5) · [MediaPipe](https://github.com/google-ai-edge/mediapipe) · [Three.js 与许可](vendor/THREE-LICENSE.txt) · [Blender](https://www.blender.org/)
@@ -63,7 +80,10 @@ MPJPE 对每个关节计算三维欧氏距离后取平均。逐坐标 RMSE 则�
 - LinkerHand L20 的实验使用对应左手描述。外部形态实验通过 **DexScrew** 资产取得 XHand 描述，通过 **TopoRetarget** 资产取得 Wuji 描述。这两个项目提供了模型来源，论文表格中的运动预测由本仓库的冻结解码器生成。[LinkerHand L20](https://linkerbot.cn/details/LinkerHandL20/) · [DexScrew](https://github.com/x-robotics-lab/dexscrew) · [TopoRetarget](https://github.com/wuji-technology/toporetarget) · [Wuji 官方模型](https://github.com/wuji-technology/wuji-description)
 - Semantics2Hands 与 dex-retargeting 的作者许可声明随适配代码提供。第三方数据、辅助角色、机械手外观及软件各自适用其原始许可。[第三方声明](research/third_party_notices/)
 
-## 代码导航
+</details>
+
+<details>
+<summary><strong>代码导航</strong></summary>
 
 | 目录 | 内容 |
 |---|---|
@@ -76,3 +96,5 @@ MPJPE 对每个关节计算三维欧氏距离后取平均。逐坐标 RMSE 则�
 | [视频生成](research/work/paper_site_simulation_20261211/) | MANO 序列、机器人映射、Blender 场景与合成脚本 |
 
 网页静态入口为 [index.html](index.html)，交互播放器在 [explorer.js](explorer.js)。查看视频与使用交互演示均可直接打开项目网站；本地模型推理和完整实验所需的依赖分别列在复现指南中。
+
+</details>

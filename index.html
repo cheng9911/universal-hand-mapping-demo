@@ -5,121 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A shared unit-direction representation for transferring human hand motion to robotic hands using target-conditioned decoding and constrained inverse kinematics.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#f7f6f1">
+  <meta name="theme-color" content="#f2f5f9">
   <title>Shared Motion Representation for Cross-Morphology Human Hand Retargeting</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script src="site.js" defer></script>
-  <script type="module" src="explorer.js?v=photo-materials"></script>
+  <link rel="stylesheet" href="styles.css?v=figure1">
+  <script src="site.js?v=figure1" defer></script>
+  <script type="module" src="explorer.js?v=figure"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="container site-header">
-    <a class="brand" href="#main">
-      <img src="assets/mark.svg" width="30" height="30" alt="">
-      <span>Shared Motion Representation</span>
-    </a>
-    <nav aria-label="Page sections">
-      <a href="#demos">Demos</a>
-      <a href="#explorer">Explorer</a>
-      <a href="#method">Method</a>
-      <a href="#results">Results</a>
-      <a href="https://github.com/cheng9911/universal-hand-mapping-demo">Code</a>
+  <a class="skip" href="#main">Skip to the figure</a>
+  <header>
+    <h1>Shared Motion Representation <span>for Cross-Morphology Human Hand Retargeting</span></h1>
+    <p>Compare one gesture across six robot hands without per-user calibration.</p>
+    <nav aria-label="Project">
+      <a href="#explorer" data-view="explorer"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2.8 7v10L12 22l9.2-5V7L12 2Zm0 20V12L3 7m9 5 9-5"/></svg>Explorer</a>
+      <a href="#demos" data-view="demos"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM10 9l5 3-5 3z"/></svg>Video</a>
+      <a href="#hardware" data-view="hardware"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v12H3zM15.5 13.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0"/></svg>Hardware</a>
+      <a href="#results" data-view="results"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 16v-4m5 4V5m5 11V9"/></svg>Results</a>
+      <a href="https://github.com/cheng9911/universal-hand-mapping-demo"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11 11 0 0 1 5.9 0C17.4 4.9 18.4 5.2 18.4 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg>Code</a>
     </nav>
   </header>
-
-  <main id="main">
-    <section class="hero container" aria-labelledby="title">
-      <div class="hero-copy">
-        <h1 id="title"><span>Shared Motion</span>
-          <span>Representation for</span>
-          <span>Cross-Morphology</span>
-          <span>Human Hand Retargeting</span></h1>
-        <p class="hero-deck">From human hand motion to real-time robot teleoperation.</p>
-        <p class="hero-description">A shared motion decoder and constrained inverse kinematics transfer gestures across hand shapes without per-operator calibration.</p>
-        <div class="actions">
-          <a class="button primary" href="#explorer">Explore motion</a>
-          <a class="button secondary" href="https://github.com/cheng9911/universal-hand-mapping-demo">View code</a>
-        </div>
-      </div>
-
-      <figure id="demos" class="demo matrix-demo">
-        <div class="demo-screen matrix-screen" data-player>
-          <div class="demo-poster">
-            <img src="assets/mano-matrix-poster.webp" width="1920" height="1314" alt="Five different MANO hand shapes and motions, each mapped to four training-covered robot hands and two unseen robot hands." fetchpriority="high">
-            <a class="play" href="assets/five-mano-six-hand-retargeting.mp4" aria-label="Play the five-shape retargeting comparison">
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M8 4v16l13-8z"/></svg>
-            </a>
-          </div>
-          <video hidden controls playsinline preload="none" width="1920" height="1314" poster="assets/mano-matrix-poster.webp" aria-label="Five MANO hand shapes mapped to six robot hands">
-            <source src="assets/five-mano-six-hand-retargeting.mp4" type="video/mp4">
-          </video>
-        </div>
-        <figcaption><strong>Five MANO shapes, six robot hands</strong><a class="video-link" href="assets/five-mano-six-hand-retargeting.mp4">Open full-size video</a></figcaption>
-        <p class="matrix-note">Two 12-second sequences per MANO shape. The first shows the palm and the second shows a new motion from the back of the hand. Robot finishes are approximated from product photographs.</p>
-      </figure>
-    </section>
-
-    <section class="metrics" aria-label="Key results">
-      <dl class="container metric-grid">
-        <div>
-          <dt>Cross-subject MPJPE</dt>
-          <dd class="metric-value">0.470 <span>mm</span></dd>
-          <dd class="metric-context">Held-out human subjects</dd>
-        </div>
-        <div>
-          <dt>Lower LinkerHand E2E RMSE</dt>
-          <dd class="metric-value">67.0<span>%</span></dd>
-          <dd class="metric-context">16.444 to 5.428 mm vs. auto-scaled Vector B</dd>
-        </div>
-        <div>
-          <dt>Mean time per frame</dt>
-          <dd class="metric-value">2.17–3.77 <span>ms</span></dd>
-          <dd class="metric-context">Mapping and IK across four hands on one CPU thread</dd>
-        </div>
-      </dl>
-    </section>
-
-    <section id="explorer" class="container content-section" aria-labelledby="explorer-title">
-      <div class="explorer-heading">
-        <div>
-          <h2 id="explorer-title">Motion explorer</h2>
-          <p class="section-lead">Apply one sequence to different MANO hand shapes and compare the robot motion.</p>
-        </div>
-        <a class="quiet-link" href="#demos">Watch the MANO comparison</a>
-      </div>
-
+  <main id="main" tabindex="-1">
+    <section id="explorer" aria-label="Interactive motion explorer">
       <div class="explorer-card" data-explorer>
         <div class="explorer-controls">
-          <label>Motion sequence
+          <label>Motion
             <select id="motion-choice" disabled><option>Loading motions</option></select>
           </label>
-          <label>MANO hand shape
+          <label>MANO shape
             <select id="shape-choice" disabled><option>Loading shapes</option></select>
           </label>
-          <label>Robot view
+          <label>Target
             <select id="robot-choice" disabled><option>All six hands</option></select>
           </label>
         </div>
 
         <div class="explorer-stage">
+          <div class="group-labels" aria-hidden="true"><span>Human input</span><span>Seen in training</span><span>Unseen in training</span></div>
           <canvas class="explorer-canvas" aria-hidden="true"></canvas>
           <figure class="explorer-panel source-panel" data-panel="human">
-            <figcaption><strong>Source MANO</strong><span id="shape-caption">Selected hand shape</span></figcaption>
-            <div class="mesh-surface"></div>
+            <figcaption><strong>MANO</strong><span id="shape-caption"></span></figcaption>
+            <div class="mesh-surface"><img src="assets/explorer/preview-human.webp" width="510" height="510" alt=""></div>
           </figure>
           <div class="robot-panels" aria-label="Retargeted robot hands">
-            <figure class="explorer-panel" data-panel="linker"><figcaption><strong>LinkerHand L20</strong><span>Training-covered</span></figcaption><div class="mesh-surface"></div></figure>
-            <figure class="explorer-panel" data-panel="inspire"><figcaption><strong>Inspire</strong><span>Training-covered</span></figcaption><div class="mesh-surface"></div></figure>
-            <figure class="explorer-panel" data-panel="ability"><figcaption><strong>Ability</strong><span>Training-covered</span></figcaption><div class="mesh-surface"></div></figure>
-            <figure class="explorer-panel" data-panel="svh"><figcaption><strong>SCHUNK SVH</strong><span>Training-covered</span></figcaption><div class="mesh-surface"></div></figure>
-            <figure class="explorer-panel unseen-panel" data-panel="xhand"><figcaption><strong>XHand</strong><span>Unseen geometry</span></figcaption><div class="mesh-surface"></div></figure>
-            <figure class="explorer-panel unseen-panel" data-panel="wuji"><figcaption><strong>Wuji</strong><span>Unseen geometry</span></figcaption><div class="mesh-surface"></div></figure>
+            <figure class="explorer-panel" data-panel="linker"><figcaption><strong>LinkerHand L20</strong><span>Included in training</span></figcaption><div class="mesh-surface"><img src="assets/explorer/preview-linker.webp" width="510" height="510" alt=""></div></figure>
+            <figure class="explorer-panel" data-panel="inspire"><figcaption><strong>Inspire</strong><span>Included in training</span></figcaption><div class="mesh-surface"><img src="assets/explorer/preview-inspire.webp" width="510" height="510" alt=""></div></figure>
+            <figure class="explorer-panel" data-panel="ability"><figcaption><strong>Ability</strong><span>Included in training</span></figcaption><div class="mesh-surface"><img src="assets/explorer/preview-ability.webp" width="510" height="510" alt=""></div></figure>
+            <figure class="explorer-panel" data-panel="svh"><figcaption><strong>SCHUNK SVH</strong><span>Included in training</span></figcaption><div class="mesh-surface"><img src="assets/explorer/preview-svh.webp" width="510" height="510" alt=""></div></figure>
+            <figure class="explorer-panel unseen-panel" data-panel="xhand"><figcaption><strong>XHand</strong><span>Unseen in training</span></figcaption><div class="mesh-surface"><img src="assets/explorer/preview-xhand.webp" width="510" height="510" alt=""></div></figure>
+            <figure class="explorer-panel unseen-panel" data-panel="wuji"><figcaption><strong>Wuji</strong><span>Unseen in training</span></figcaption><div class="mesh-surface"><img src="assets/explorer/preview-wuji.webp" width="510" height="510" alt=""></div></figure>
           </div>
         </div>
 
         <div class="explorer-player">
-          <button type="button" class="button primary" id="motion-play" disabled>Play</button>
+          <button type="button" class="button primary" id="motion-play" data-playing="false" disabled>Play</button>
           <label class="explorer-timeline">
             <span class="sr-only">Motion timeline</span>
             <input id="motion-timeline" type="range" min="0" max="71" value="0" disabled>
@@ -131,57 +70,32 @@
         <noscript><p class="explorer-status"><a href="assets/five-mano-six-hand-retargeting.mp4">Watch the MANO comparison</a>. The 3D explorer requires JavaScript.</p></noscript>
       </div>
 
-      <p class="result-note explorer-note">Each preset uses a different MANO shape. Source articulation stays fixed when you switch shapes. Motions are precomputed with the frozen models and bounded IK. For XHand and Wuji, IK is a separate step for visualization.</p>
+      <p class="note">Motions are precomputed. XHand and Wuji use a frozen decoder with IK for visualization only.</p>
     </section>
 
-    <section id="method" class="container content-section" aria-labelledby="method-title">
-      <h2 id="method-title">How motion transfers</h2>
-      <p class="section-lead">Unit bone directions describe the observed pose. A target-conditioned decoder reconstructs joint positions, and constrained inverse kinematics converts them to robot commands.</p>
-      <ol class="pipeline">
-        <li><span class="step-number" aria-hidden="true">01</span><h3>Human landmarks</h3><p>Wrist-aligned 3D joint positions</p></li>
-        <li><span class="step-number" aria-hidden="true">02</span><h3>Unit bone directions</h3><p>Shared motion descriptor</p></li>
-        <li><span class="step-number" aria-hidden="true">03</span><h3>Custom skeleton</h3><p>Targets decoded for the robot's geometry</p></li>
-        <li><span class="step-number" aria-hidden="true">04</span><h3>Constrained IK</h3><p>Actuator commands within joint limits and couplings</p></li>
-      </ol>
-      <p class="method-detail">The shared model covers LinkerHand L20, Inspire, Ability, and SCHUNK SVH. Reported latency excludes perception and I/O.</p>
+    <section id="demos" aria-label="Motion comparison">
+      <figure class="demo matrix-demo">
+        <div class="demo-screen matrix-screen" data-player>
+          <div class="demo-poster">
+            <img src="assets/mano-matrix-poster.webp" width="1920" height="1314" alt="Five different MANO hand shapes and motions, each mapped to four training-covered robot hands and two unseen robot hands." fetchpriority="high">
+            <a class="play" href="assets/five-mano-six-hand-retargeting.mp4" aria-label="Play the five-shape retargeting comparison">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M8 4v16l13-8z"/></svg>
+            </a>
+          </div>
+          <video hidden controls playsinline preload="none" width="1920" height="1314" poster="assets/mano-matrix-poster.webp" aria-label="Five MANO hand shapes mapped to six robot hands">
+            <source src="assets/five-mano-six-hand-retargeting.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption><strong>Five MANO shapes mapped to six robot hands</strong><a href="assets/five-mano-six-hand-retargeting.mp4">Full video (24 s)</a></figcaption>
+      </figure>
+      <p class="note">Each row shows one human hand, four training targets and two unseen hands. At 12 seconds, a second motion begins with the back of the hand facing the camera. Robot colors approximate product photographs.</p>
     </section>
 
-    <section id="results" class="container content-section separated" aria-labelledby="results-title">
-      <h2 id="results-title">Unseen hand geometries</h2>
-      <p class="section-lead">Zero-shot front-end reconstruction on 4,053 frames per hand, given an aligned rest skeleton and predefined 16-point correspondence.</p>
-      <div class="table-frame">
-        <table>
-          <caption class="sr-only">Coordinate RMSE for XHand and Wuji in millimeters</caption>
-          <thead><tr><th scope="col">Coordinate RMSE (mm)</th><th scope="col">XHand</th><th scope="col">Wuji</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Full rest-vector MLP</th><td>19.144</td><td>9.031</td></tr>
-            <tr><th scope="row">Known-palm geometric control</th><td>10.979</td><td>4.714</td></tr>
-            <tr class="featured"><th scope="row">Frozen geometry-conditioned decoder</th><td>0.456</td><td>0.220</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="result-note">Coordinate error is measured against a shared-articulation forward-kinematics reference using clean MANO inputs. Hardware trials were conducted on LinkerHand L20 and Inspire.</p>
-      <details class="expandable">
-        <summary>See the end-to-end accuracy and latency benchmark</summary>
-        <figure>
-          <a href="assets/performance-summary.webp"><img src="assets/performance-summary.webp" width="2200" height="550" loading="lazy" alt="Three-panel benchmark showing LinkerHand accuracy and latency comparisons, plus latency distributions over four robot hands."></a>
-          <figcaption>Matched LinkerHand comparison and compute-time distributions for the four supported hands. See the paper for protocol and numerical tables.</figcaption>
-        </figure>
-      </details>
-    </section>
-
-    <section id="hardware" class="container content-section separated" aria-labelledby="hardware-title">
+    <section id="hardware" aria-labelledby="hardware-title">
       <div class="hardware-layout">
         <div>
-          <h2 id="hardware-title">Hardware trials</h2>
-          <p class="section-lead">A monocular RGB camera tracked 15 operators during markerless, free-space teleoperation. Ten operated LinkerHand L20 and five operated Inspire.</p>
-          <details class="expandable">
-            <summary>View all 15 human–robot pose pairs</summary>
-            <figure>
-              <a href="assets/pose-pairs.webp"><img src="assets/pose-pairs.webp" width="1594" height="970" loading="lazy" alt="Ten pairs of operator and LinkerHand poses and five pairs of operator and Inspire poses."></a>
-              <figcaption>Still photographs from the paper's hardware trials. Each pair shows the operator's hand on the left and the robot pose on the right.</figcaption>
-            </figure>
-          </details>
+          <h2 id="hardware-title">Markerless teleoperation</h2>
+          <p class="section-lead">With a single RGB camera, ten operators controlled LinkerHand L20 and five controlled Inspire. We evaluated pose matching qualitatively.</p>
         </div>
         <figure class="setup">
           <img src="assets/hardware-setup.webp" width="1120" height="554" loading="lazy" alt="RealSense D435i camera, LinkerHand L20, Inspire hand, operator's hand, and host laptop.">
@@ -192,7 +106,7 @@
         <figure class="demo">
           <div class="demo-screen" data-player>
             <div class="demo-poster">
-              <img src="assets/linkerhand-poster.webp" width="960" height="360" alt="LinkerHand trial A1, with the operator's hand on the left and the LinkerHand L20 pose on the right." fetchpriority="high">
+              <img src="assets/linkerhand-poster.webp" width="960" height="360" alt="LinkerHand trial A1, with the operator's hand on the left and the LinkerHand L20 pose on the right." loading="lazy">
               <a class="play" href="assets/linkerhand-pose-reel.mp4" aria-label="Play LinkerHand L20 pose reel">
                 <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M8 4v16l13-8z"/></svg>
               </a>
@@ -217,21 +131,52 @@
           </div>
           <figcaption><strong>Inspire</strong><span>Pose reel · 5 photo pairs</span></figcaption>
         </figure>
-        <p class="demo-note">Both reels show still photographs from the hardware trials.</p>
+
       </div>
+          <details class="expandable">
+            <summary>View all 15 human–robot pose pairs</summary>
+            <figure>
+              <a href="assets/pose-pairs.webp"><img src="assets/pose-pairs.webp" width="1594" height="970" loading="lazy" alt="Ten pairs of operator and LinkerHand poses and five pairs of operator and Inspire poses."></a>
+              <figcaption>Still photographs from the paper's hardware trials. Each pair shows the operator's hand on the left and the robot pose on the right.</figcaption>
+            </figure>
+          </details>
     </section>
 
-    <section id="code" class="container content-section separated resources" aria-labelledby="code-title">
-      <div>
-        <h2 id="code-title">Source code</h2>
-        <p>Run the pretrained decoders and explore the training code, baseline adapters, and reproduction instructions.</p>
+    <section id="results" aria-label="Method and results">
+      <div class="findings">
+        <div id="method">
+          <h2>From landmarks to joint commands</h2>
+          <p>We encode 16 wrist-aligned landmarks as 15 unit bone directions. A decoder uses the target hand’s bone lengths to predict joint positions. Inverse kinematics (IK) then enforces joint limits and actuator couplings.</p>
+          <p>On five held-out subjects, mean per-joint position error was <strong>0.470 mm</strong>. On LinkerHand L20, end-to-end RMSE fell <strong>67.0%</strong>, from 16.444 mm with auto-scaled Vector B to <strong>5.428 mm</strong>.</p>
+          <p>Mapping and IK took <strong>2.17–3.77 ms</strong> per frame across the four trained hands on one CPU thread, excluding perception and I/O.</p>
+          <a href="https://github.com/cheng9911/universal-hand-mapping-demo#paper-results">Experiment data and code</a>
+        </div>
+        <div>
+          <h2>Transfer to unseen hands</h2>
+          <p>A separate frozen decoder takes aligned rest geometry with 16 known point correspondences. We tested 4,053 clean MANO frames per hand.</p>
+      <div class="table-frame">
+        <table>
+          <caption class="sr-only">Coordinate RMSE for XHand and Wuji in millimeters</caption>
+          <thead><tr><th scope="col">Coordinate RMSE (mm)</th><th scope="col">XHand</th><th scope="col">Wuji</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Full rest-vector MLP</th><td>19.144</td><td>9.031</td></tr>
+            <tr><th scope="row">Known-palm geometric control</th><td>10.979</td><td>4.714</td></tr>
+            <tr class="featured"><th scope="row">Frozen geometry-conditioned decoder</th><td>0.456</td><td>0.220</td></tr>
+          </tbody>
+        </table>
       </div>
-      <div class="actions">
-        <a class="button primary" href="https://github.com/cheng9911/universal-hand-mapping-demo">Code and README</a>
+          <p class="note">These errors compare joint coordinates before IK with a forward-kinematics reference under the same articulation.</p>
+        </div>
       </div>
+      <details class="expandable">
+        <summary>See the end-to-end accuracy and latency benchmark</summary>
+        <figure>
+          <a href="assets/performance-summary.webp"><img src="assets/performance-summary.webp" width="2200" height="550" loading="lazy" alt="Three-panel benchmark showing LinkerHand accuracy and latency comparisons, plus latency distributions over four robot hands."></a>
+          <figcaption>Matched LinkerHand comparison and compute-time distributions for the four supported hands.</figcaption>
+        </figure>
+      </details>
     </section>
+
   </main>
-
-  <footer class="container site-footer">Shared Motion Representation for Cross-Morphology Human Hand Retargeting</footer>
 </body>
 </html>
